@@ -1,6 +1,6 @@
 # Concursos de tecnologia
 
-Painel para acompanhar concursos públicos de tecnologia no Brasil, com prioridade para Minas Gerais e oportunidades em outros estados.
+Painel para acompanhar concursos e seleções públicas de tecnologia em todo o Brasil.
 
 ## Recursos
 
