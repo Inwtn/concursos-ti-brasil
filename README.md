@@ -22,3 +22,20 @@ Os registros incluídos são uma fotografia inicial dos editais acompanhados e d
 ## Formação concluída
 
 A coluna indica quando o edital exige graduação ou formação técnica concluída, quando isso varia por cargo e quando o requisito ainda não foi confirmado. Leia o edital para verificar cursos aceitos e a data em que o diploma deve ser apresentado.
+
+## Executar com a API local
+
+Para testar a busca de vagas junto com a função serverless, use a Vercel CLI na raiz do repositório:
+
+```bash
+vercel dev
+```
+
+Acesse o endereço local mostrado pela CLI. Sem a CLI, `index.html`, `vagas.html` e `jornalismo.html` podem ser abertas diretamente no navegador; a busca ao vivo de vagas depende de `/api/jobs`.
+
+## Estrutura principal
+
+- `index.html`: concursos de tecnologia
+- `vagas.html`: vagas de tecnologia e desenvolvimento
+- `jornalismo.html`: filtros para concursos que aceitam Jornalismo ou qualquer curso superior
+- `api/jobs.js`: agrega Himalayas e Remotive para a busca de vagas
