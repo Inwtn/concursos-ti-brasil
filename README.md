@@ -6,12 +6,14 @@ Painel para acompanhar concursos e seleções públicas de tecnologia em todo o 
 
 - Busca por órgão, cargo, cidade e formação
 - Filtros por estado, situação do edital, formação em ADS e exigência de formação concluída
+- Página independente de concursos para jornalistas, com filtros compartilháveis
+- Busca de vagas remotas em tecnologia por cargo ou tecnologia, com duas fontes
 - Links para editais e fontes oficiais
 - Layout responsivo para celular e computador
 
 ## Como abrir
 
-Abra `index.html` no navegador. O projeto usa HTML, CSS e JavaScript, sem etapa de instalação.
+Abra `index.html` no navegador. A API de vagas usa as funções serverless de `api/jobs.js` na Vercel; sem a Vercel, as páginas de concursos continuam estáticas, mas a busca ao vivo de vagas exige esse endpoint.
 
 ## Dados
 
