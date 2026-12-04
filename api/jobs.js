@@ -1,7 +1,8 @@
 const DEFAULT_QUERIES = ["software engineer","software developer","desenvolvedor","programador","full stack developer"];
 const ROLE_PATTERN = /software engineer|software developer|software development engineer|developer|desenvolvedor|programador|programmer|full.?stack|front.?end|back.?end|mobile developer|engenheir[oa].{0,20}(software|desenvolvimento)/i;
 const SENIORITY = new Set(["Entry-level","Mid-level","Senior","Manager","Director","Executive"]);
-const EMPLOYMENT = new Set(["Full Time","Part Time","Contractor","Temporary","Intern","Volunteer","Other"]);\nconst REMOTIVE_CATEGORY = /software|development|data and analytics|devops|sysadmin|quality assurance|\bqa\b|engineering/i;\nfunction acceptsBrazil(location){const value=String(location||"").toLowerCase();return !value||/worldwide|anywhere|global|brazil|brasil|latam|latin america|americas|south america/i.test(value)}
+const EMPLOYMENT = new Set(["Full Time","Part Time","Contractor","Temporary","Intern","Volunteer","Other"]);
+const REMOTIVE_CATEGORY = /software|development|data and analytics|devops|sysadmin|quality assurance|\bqa\b|engineering/i;\nfunction acceptsBrazil(location){const value=String(location||"").toLowerCase();return !value||/worldwide|anywhere|global|brazil|brasil|latam|latin america|americas|south america/i.test(value)}
 let remotiveCache = null;
 let remotiveFetchedAt = 0;
 function one(value){return Array.isArray(value)?value[0]:value}
@@ -21,7 +22,7 @@ module.exports=async function handler(req,res){
  const sourceInput=String(one(req.query.source)||"all"),source=["all","himalayas","remotive"].includes(sourceInput)?sourceInput:"all";
  const q=String(one(req.query.q)||"").trim().slice(0,80),pageInput=Number.parseInt(one(req.query.page)||"1",10),page=Number.isFinite(pageInput)?Math.min(Math.max(pageInput,1),10):1;
  const seniorityValue=String(one(req.query.seniority)||""),employmentValue=String(one(req.query.employment_type)||""),seniority=SENIORITY.has(seniorityValue)?seniorityValue:"",employmentType=EMPLOYMENT.has(employmentValue)?employmentValue:"";
- const queries=q?q.split(/[,;\\n]+/).map(term=>term.trim()).filter(Boolean).slice(0,8):DEFAULT_QUERIES;
+ const queries=q?q.split(/[,;\n]+/).map(term=>term.trim()).filter(Boolean).slice(0,8):DEFAULT_QUERIES;
  const tasks=[];
  if(source==="all"||source==="himalayas")tasks.push(Promise.all(queries.map(term=>fetchHimalayas(term,page,seniority,employmentType))).then(groups=>({source:"Himalayas",jobs:groups.flat(),hasMore:groups.some(group=>group.length>=20)})));
  if(source==="all"||source==="remotive")tasks.push(fetchRemotive().then(jobs=>({source:"Remotive",jobs,hasMore:false})));
