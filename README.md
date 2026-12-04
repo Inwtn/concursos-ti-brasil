@@ -35,7 +35,6 @@ Acesse o endereço local mostrado pela CLI. Sem a CLI, `index.html`, `vagas.html
 
 ## Estrutura principal
 
-- `index.html`: concursos de tecnologia
+- `index.html`: abas para concursos de tecnologia, jornalismo e cargos que aceitam Jornalismo e/ou ADS
 - `vagas.html`: vagas de tecnologia e desenvolvimento
-- `jornalismo.html`: filtros para concursos que aceitam Jornalismo ou qualquer curso superior
 - `api/jobs.js`: agrega Himalayas e Remotive para a busca de vagas
