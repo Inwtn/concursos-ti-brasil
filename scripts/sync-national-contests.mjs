@@ -159,6 +159,8 @@ for (const detail of details) {
     });
   }
 }
+const compactFields = ["category", "region", "startDate", "deadlineDate", "title", "org", "city", "date", "salary", "bank", "vacancies", "sphere", "education", "areas", "duties", "source", "matchLabel"];
+const compactRecords = records.map(job => Object.fromEntries(compactFields.filter(key => job[key] != null && job[key] !== "").map(key => [key, job[key]])));
 const output = {
   source: "Vagalix",
   sourceUrl: "https://www.vagalix.com.br/dados/",
@@ -168,9 +170,9 @@ const output = {
   updatedAt: feed.atualizado_em || new Date().toISOString(),
   openContestsReviewed: open.length,
   detailPagesFailed: errors,
-  records
+  records: compactRecords
 };
 fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
-fs.writeFileSync(OUTPUT, JSON.stringify(output, null, 2) + "\n");
+fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
 console.log(JSON.stringify({ referenceDate, openContestsReviewed: open.length, detailPagesFailed: errors, records: records.length, byCategory: records.reduce((acc, item) => (acc[item.category] = (acc[item.category] || 0) + 1, acc), {}) }));
 
