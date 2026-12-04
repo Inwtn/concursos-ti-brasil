@@ -61,12 +61,15 @@ function formatDate(value) {
 function classify(job) {
   const title = normalize(job.title);
   const requirement = normalize(job.requirement);
+  const pharmacyTitle = /\b(farmaceutico|farmaceutica|farmacia)\b/.test(title);
+  const pharmacyAccepted = /\bfarmacia\b|\bfarmaceutic[oa]\b/.test(requirement);
   const journalismTitle = /\b(jornalista|jornalismo)\b/.test(title);
   const technologyTitle = /\b(ti|tic)\b|tecnologia da informacao|informatica|sistemas de informacao|analista de sistemas|desenvolvedor|programador|programacao|engenheiro de software|engenharia de software|infraestrutura de redes|suporte de ti|ciencia da computacao|computacao/.test(title);
   const journalismAccepted = /\bjornalismo\b|\bjornalista\b/.test(requirement);
   const adsAccepted = /analise.{0,40}desenvolvimento.{0,40}de sistemas|\bads\b/.test(requirement);
   const anyDegree = /qualquer (curso )?(area|curso|graduacao|formacao)|curso superior.{0,50}qualquer|graduacao.{0,50}qualquer|nivel superior.{0,50}qualquer|superior completo.{0,50}qualquer/.test(requirement);
   const relatedIT = /(tecnologia da informacao|informatica|computacao|sistemas de informacao|analise e desenvolvimento de sistemas).{0,70}(areas? correlatas?|areas? afins?|areas? relacionadas?)/.test(requirement);
+  if (pharmacyTitle || pharmacyAccepted) return { category: "farmacia", matchType: "farmacia", matchLabel: "Cargo de Farmácia", acceptedEducationTags: ["Farmácia"] };
   if (journalismTitle) return { category: "jornalismo", matchType: "jornalismo", matchLabel: "Cargo de Jornalismo", acceptedEducationTags: ["Jornalismo"] };
   if (technologyTitle) return { category: "tecnologia", matchType: "tecnologia", matchLabel: "Cargo de Tecnologia", acceptedEducationTags: ["Tecnologia"] };
   if (journalismAccepted || adsAccepted || anyDegree || relatedIT) {
@@ -77,7 +80,7 @@ function classify(job) {
     if (relatedIT) tags.push("ADS? confirmar com a banca");
     const matchType = anyDegree ? "any_degree" : relatedIT && !adsAccepted && !journalismAccepted ? "manual_review" : journalismAccepted && adsAccepted ? "journalism_ads" : journalismAccepted ? "journalism" : adsAccepted ? "ads" : "manual_review";
     const matchLabel = anyDegree ? "Qualquer curso superior" : relatedIT && !adsAccepted && !journalismAccepted ? "Revisar equivalência do curso" : journalismAccepted && adsAccepted ? "Aceita Jornalismo e ADS" : journalismAccepted ? "Aceita Jornalismo" : adsAccepted ? "Aceita ADS" : "Revisar equivalência do curso";
-    return { category: "outros", matchType, matchLabel, acceptedEducationTags: tags };
+    return { category: "outros", matchType, matchLabel, acceptedEducationTags: tags, pharmacyEligible: anyDegree };
   }
   return null;
 }
@@ -159,7 +162,7 @@ for (const detail of details) {
     });
   }
 }
-const compactFields = ["category", "region", "startDate", "deadlineDate", "title", "org", "city", "date", "salary", "bank", "vacancies", "sphere", "education", "areas", "duties", "source", "matchLabel"];
+const compactFields = ["category", "region", "pharmacyEligible", "startDate", "deadlineDate", "title", "org", "city", "date", "salary", "bank", "vacancies", "sphere", "education", "areas", "duties", "source", "matchLabel"];
 const compactRecords = records.map(job => Object.fromEntries(compactFields.filter(key => job[key] != null && job[key] !== "").map(key => [key, job[key]])));
 const output = {
   source: "Vagalix",
