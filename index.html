@@ -302,7 +302,7 @@ async function loadNationalContests(){
   note.textContent="Base nacional atualizada em "+updated+" · "+(data.records||[]).length+" cargos identificados em editais com inscrição aberta ou prevista. Fonte: Vagalix (CC BY 4.0). Confirme requisitos e prazos no edital oficial.";
   render();
  }catch(error){
-  note.textContent="A base nacional não carregou agora. Os concursos já cadastrados continuam disponíveis; atualize a página para tentar novamente.";
+  note.textContent="Diagnóstico temporário: "+String(error&&error.message||error)+" · os concursos cadastrados continuam disponíveis.";
  }
 }
 function matchesExpertise(j,value){if(!value)return true;const text=(j.title+" "+j.education+" "+j.duties+" "+(j.areas||[]).join(" ")).toLowerCase();const tests={direito:/direito público|direito administrativo|legislação pública|lei 14\.133|lgpd|lei 9\.784/,auditoria:/auditoria|auditor|controle público/,desenvolvimento:/desenvolvimento|developer|programador|sistemas/,dados:/dados|data|bi|etl/,suporte:/suporte|infraestrutura|service desk|help desk/,seguranca:/segurança da informação|segurança de redes|security/};return tests[value]?.test(text)||false}
