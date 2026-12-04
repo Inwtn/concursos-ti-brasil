@@ -7,15 +7,36 @@ function acceptsBrazil(location){const value=String(location||"").toLowerCase();
 let remotiveCache = null;
 let remotiveFetchedAt = 0;
 function one(value){return Array.isArray(value)?value[0]:value}
+function normalizedText(value){return(Array.isArray(value)?value.join(" "):String(value||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function normalizeSeniority(value,title=""){
+ const raw=Array.isArray(value)?value.join(" "):String(value||"");
+ const text=normalizedText(raw+" "+String(title||""));
+ if(/senior|\bsr\b|lead|principal|staff/.test(text))return "Senior";
+ if(/mid-level|mid level|\bmid\b|pleno/.test(text))return "Mid-level";
+ if(/entry-level|entry level|junior|\bjr\b|intern|estagio|trainee/.test(text))return "Entry-level";
+ if(SENIORITY.has(raw.trim()))return raw.trim();
+ return "";
+}
+function normalizeEmployment(value){
+ const raw=Array.isArray(value)?value[0]:String(value||"");
+ const text=normalizedText(raw).replace(/[_-]+/g," ");
+ if(/full.?time/.test(text))return "Full Time";
+ if(/part.?time/.test(text))return "Part Time";
+ if(/contract|freelanc|independent/.test(text))return "Contractor";
+ if(/temporary|temp/.test(text))return "Temporary";
+ if(/intern|estagio/.test(text))return "Intern";
+ if(/volunteer/.test(text))return "Volunteer";
+ return EMPLOYMENT.has(raw)?raw:"";
+}
 async function fetchHimalayas(query,page,seniority,employmentType){
  const url=new URL("https://himalayas.app/jobs/api/search");url.searchParams.set("country","BR");url.searchParams.set("q",query);url.searchParams.set("sort","recent");url.searchParams.set("page",String(page));url.searchParams.set("ai_training","hide");if(seniority)url.searchParams.set("seniority",seniority);if(employmentType)url.searchParams.set("employment_type",employmentType);
  const response=await fetch(url,{headers:{accept:"application/json"},signal:AbortSignal.timeout(10000)});if(!response.ok)throw new Error("Himalayas respondeu "+response.status);const payload=await response.json();
- return(payload.jobs||[]).filter(job=>job.guid&&job.title&&job.applicationLink&&(query||ROLE_PATTERN.test(job.title))).map(job=>({...job,sourceKey:"Himalayas",sourceUrl:"https://himalayas.app/jobs"}));
+ return(payload.jobs||[]).filter(job=>job.guid&&job.title&&job.applicationLink&&(query||ROLE_PATTERN.test(job.title))).map(job=>({...job,seniority:normalizeSeniority(job.seniority,job.title),employmentType:normalizeEmployment(job.employmentType),sourceKey:"Himalayas",sourceUrl:"https://himalayas.app/jobs"}));
 }
 async function fetchRemotive(){
  if(remotiveCache&&Date.now()-remotiveFetchedAt<6*60*60*1000)return remotiveCache;
  const response=await fetch("https://remotive.com/api/remote-jobs?category=software-dev&limit=100",{headers:{accept:"application/json"},signal:AbortSignal.timeout(12000)});if(!response.ok)throw new Error("Remotive respondeu "+response.status);const payload=await response.json();
- remotiveCache=(payload.jobs||[]).filter(job=>REMOTIVE_CATEGORY.test(job.category||"")&&acceptsBrazil(job.candidate_required_location)).map(job=>({guid:"remotive-"+job.id,title:job.title,companyName:job.company_name||"",excerpt:job.description||"",categories:[job.category||"Software development"],seniority:"",employmentType:job.job_type||"",location:job.candidate_required_location||"Remoto",salaryText:job.salary||"",pubDate:job.publication_date?Math.floor(new Date(job.publication_date).getTime()/1000):0,applicationLink:job.url,sourceUrl:job.url,sourceKey:"Remotive"})).filter(job=>job.title&&job.applicationLink);
+ remotiveCache=(payload.jobs||[]).filter(job=>REMOTIVE_CATEGORY.test(job.category||"")&&acceptsBrazil(job.candidate_required_location)).map(job=>({guid:"remotive-"+job.id,title:job.title,companyName:job.company_name||"",excerpt:job.description||"",categories:[job.category||"Software development"],seniority:normalizeSeniority("",job.title),employmentType:normalizeEmployment(job.job_type),location:job.candidate_required_location||"Remoto",salaryText:job.salary||"",pubDate:job.publication_date?Math.floor(new Date(job.publication_date).getTime()/1000):0,applicationLink:job.url,sourceUrl:job.url,sourceKey:"Remotive"})).filter(job=>job.title&&job.applicationLink);
  remotiveFetchedAt=Date.now();return remotiveCache;
 }
 module.exports=async function handler(req,res){
