@@ -49,7 +49,7 @@ module.exports=async function handler(req,res){
  const queries=q?q.split(/[,;\n]+/).map(term=>term.trim()).filter(Boolean).slice(0,8):DEFAULT_QUERIES;
  const tasks=[];
  if(source==="all"||source==="himalayas")tasks.push(Promise.all(queries.map(term=>fetchHimalayas(term,page,seniority,employmentType))).then(groups=>({source:"Himalayas",jobs:groups.flat(),hasMore:groups.some(group=>group.length>=20)})));
- if(source==="all"||source==="remotive")tasks.push(fetchRemotive().then(jobs=>({source:"Remotive",jobs,hasMore:false})));
+ if(source==="all"||source==="remotive")tasks.push(fetchRemotive().then(jobs=>{const terms=normalizedText(q).split(/[,;\n]+/).map(term=>term.trim()).filter(Boolean);const relevant=terms.length?jobs.filter(job=>{const content=normalizedText([job.title,job.companyName,job.excerpt,...(job.categories||[])].join(" "));return terms.some(term=>content.includes(term))}):jobs;return{source:"Remotive",jobs:relevant,hasMore:false}}));
  const results=await Promise.allSettled(tasks),successful=results.filter(result=>result.status==="fulfilled");
  if(!successful.length)return res.status(502).json({error:"Não foi possível consultar as fontes de vagas agora."});
  const unique=new Map();successful.forEach(result=>result.value.jobs.forEach(job=>unique.set(job.guid,job)));
