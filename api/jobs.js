@@ -9,12 +9,14 @@ let remotiveFetchedAt = 0;
 function one(value){return Array.isArray(value)?value[0]:value}
 function normalizedText(value){return(Array.isArray(value)?value.join(" "):String(value||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 function normalizeSeniority(value,title=""){
- const raw=Array.isArray(value)?value.join(" "):String(value||"");
- const text=normalizedText(raw+" "+String(title||""));
- if(/senior|\bsr\b|lead|principal|staff/.test(text))return "Senior";
- if(/mid-level|mid level|\bmid\b|pleno/.test(text))return "Mid-level";
- if(/entry-level|entry level|junior|\bjr\b|intern|estagio|trainee/.test(text))return "Entry-level";
- if(SENIORITY.has(raw.trim()))return raw.trim();
+ const titleText=normalizedText(title);
+ const tagText=normalizedText(value);
+ if(/senior|\\bsr\\b|lead|principal|staff/.test(titleText))return "Senior";
+ if(/mid-level|mid level|\\bmid\\b|pleno/.test(titleText))return "Mid-level";
+ if(/entry-level|entry level|junior|\\bjr\\b|intern|estagio|trainee/.test(titleText))return "Entry-level";
+ if(/senior|\\bsr\\b|lead|principal|staff/.test(tagText))return "Senior";
+ if(/mid-level|mid level|\\bmid\\b|pleno/.test(tagText))return "Mid-level";
+ if(/entry-level|entry level|junior|\\bjr\\b|intern|estagio|trainee/.test(tagText))return "Entry-level";
  return "";
 }
 function normalizeEmployment(value){
