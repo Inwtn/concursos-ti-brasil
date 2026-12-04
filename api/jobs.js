@@ -1,86 +1,37 @@
-const DEFAULT_QUERIES = [
-  "software engineer",
-  "software developer",
-  "desenvolvedor",
-  "programador",
-  "full stack developer"
-];
-
+const DEFAULT_QUERIES = ["software engineer","software developer","desenvolvedor","programador","full stack developer"];
 const ROLE_PATTERN = /software engineer|software developer|software development engineer|developer|desenvolvedor|programador|programmer|full.?stack|front.?end|back.?end|mobile developer|engenheir[oa].{0,20}(software|desenvolvimento)/i;
-const SENIORITY = new Set(["Entry-level", "Mid-level", "Senior", "Manager", "Director", "Executive"]);
-const EMPLOYMENT = new Set(["Full Time", "Part Time", "Contractor", "Temporary", "Intern", "Volunteer", "Other"]);
-
-function one(value) {
-  return Array.isArray(value) ? value[0] : value;
+const SENIORITY = new Set(["Entry-level","Mid-level","Senior","Manager","Director","Executive"]);
+const EMPLOYMENT = new Set(["Full Time","Part Time","Contractor","Temporary","Intern","Volunteer","Other"]);
+let remotiveCache = null;
+let remotiveFetchedAt = 0;
+function one(value){return Array.isArray(value)?value[0]:value}
+async function fetchHimalayas(query,page,seniority,employmentType){
+ const url=new URL("https://himalayas.app/jobs/api/search");url.searchParams.set("country","BR");url.searchParams.set("q",query);url.searchParams.set("sort","recent");url.searchParams.set("page",String(page));url.searchParams.set("ai_training","hide");if(seniority)url.searchParams.set("seniority",seniority);if(employmentType)url.searchParams.set("employment_type",employmentType);
+ const response=await fetch(url,{headers:{accept:"application/json"},signal:AbortSignal.timeout(10000)});if(!response.ok)throw new Error("Himalayas respondeu "+response.status);const payload=await response.json();
+ return(payload.jobs||[]).filter(job=>job.guid&&job.title&&job.applicationLink&&(query||ROLE_PATTERN.test(job.title))).map(job=>({...job,sourceKey:"Himalayas",sourceUrl:"https://himalayas.app/jobs"}));
 }
-
-async function fetchPage(query, page, seniority, employmentType) {
-  const url = new URL("https://himalayas.app/jobs/api/search");
-  url.searchParams.set("country", "BR");
-  url.searchParams.set("q", query);
-  url.searchParams.set("sort", "recent");
-  url.searchParams.set("page", String(page));
-  url.searchParams.set("ai_training", "hide");
-  if (seniority) url.searchParams.set("seniority", seniority);
-  if (employmentType) url.searchParams.set("employment_type", employmentType);
-
-  const response = await fetch(url, {
-    headers: { accept: "application/json" },
-    signal: AbortSignal.timeout(8000)
-  });
-  if (!response.ok) throw new Error("Fonte de vagas respondeu " + response.status);
-  return response.json();
+async function fetchRemotive(){
+ if(remotiveCache&&Date.now()-remotiveFetchedAt<6*60*60*1000)return remotiveCache;
+ const response=await fetch("https://remotive.com/api/remote-jobs?category=software-dev&limit=100",{headers:{accept:"application/json"},signal:AbortSignal.timeout(12000)});if(!response.ok)throw new Error("Remotive respondeu "+response.status);const payload=await response.json();
+ remotiveCache=(payload.jobs||[]).map(job=>({guid:"remotive-"+job.id,title:job.title,companyName:job.company_name||"",excerpt:job.description||"",categories:[job.category||"Software development"],seniority:"",employmentType:job.job_type||"",location:job.candidate_required_location||"Remoto",salaryText:job.salary||"",pubDate:job.publication_date?Math.floor(new Date(job.publication_date).getTime()/1000):0,applicationLink:job.url,sourceUrl:job.url,sourceKey:"Remotive"})).filter(job=>job.title&&job.applicationLink);
+ remotiveFetchedAt=Date.now();return remotiveCache;
 }
-
-module.exports = async function handler(req, res) {
-  if (req.method !== "GET") {
-    res.setHeader("Allow", "GET");
-    return res.status(405).json({ error: "Método não permitido." });
-  }
-
-  const q = String(one(req.query.q) || "").trim().slice(0, 80);
-  const pageNumber = Number.parseInt(one(req.query.page) || "1", 10);
-  const page = Number.isFinite(pageNumber) ? Math.min(Math.max(pageNumber, 1), 10) : 1;
-  const seniorityInput = String(one(req.query.seniority) || "");
-  const employmentInput = String(one(req.query.employment_type) || "");
-  const seniority = SENIORITY.has(seniorityInput) ? seniorityInput : "";
-  const employmentType = EMPLOYMENT.has(employmentInput) ? employmentInput : "";
-  const queries = q ? [q] : DEFAULT_QUERIES;
-
-  const results = await Promise.allSettled(
-    queries.map((term) => fetchPage(term, page, seniority, employmentType))
-  );
-  const successful = results.filter((result) => result.status === "fulfilled");
-  if (successful.length === 0) {
-    return res.status(502).json({
-      error: "Não foi possível consultar a fonte de vagas agora.",
-      source: "Himalayas"
-    });
-  }
-
-  const unique = new Map();
-  for (const result of successful) {
-    const payload = result.value;
-    for (const job of payload.jobs || []) {
-      if (!job.guid || !job.title || !job.applicationLink || !ROLE_PATTERN.test(job.title)) continue;
-      const expiry = job.expiryDate ? Number(job.expiryDate) * 1000 : 0;
-      if (expiry && expiry < Date.now()) continue;
-      unique.set(job.guid, job);
-    }
-  }
-
-  const jobs = [...unique.values()].sort(
-    (a, b) => Number(b.pubDate || 0) - Number(a.pubDate || 0)
-  );
-
-  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=3600");
-  res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=3600, stale-while-revalidate=3600");
-  return res.status(200).json({
-    source: "Himalayas",
-    fetchedAt: new Date().toISOString(),
-    page,
-    pagesWithResults: successful.length,
-    pagesFailed: results.length - successful.length,
-    jobs
-  });
+module.exports=async function handler(req,res){
+ if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"Método não permitido."})}
+ const sourceInput=String(one(req.query.source)||"all"),source=["all","himalayas","remotive"].includes(sourceInput)?sourceInput:"all";
+ const q=String(one(req.query.q)||"").trim().slice(0,80),pageInput=Number.parseInt(one(req.query.page)||"1",10),page=Number.isFinite(pageInput)?Math.min(Math.max(pageInput,1),10):1;
+ const seniorityValue=String(one(req.query.seniority)||""),employmentValue=String(one(req.query.employment_type)||""),seniority=SENIORITY.has(seniorityValue)?seniorityValue:"",employmentType=EMPLOYMENT.has(employmentValue)?employmentValue:"";
+ const queries=q?[q]:DEFAULT_QUERIES;
+ const tasks=[];
+ if(source==="all"||source==="himalayas")tasks.push(Promise.all(queries.map(term=>fetchHimalayas(term,page,seniority,employmentType))).then(groups=>({source:"Himalayas",jobs:groups.flat(),hasMore:groups.some(group=>group.length>=20)})));
+ if(source==="all"||source==="remotive")tasks.push(fetchRemotive().then(jobs=>({source:"Remotive",jobs,hasMore:false})));
+ const results=await Promise.allSettled(tasks),successful=results.filter(result=>result.status==="fulfilled");
+ if(!successful.length)return res.status(502).json({error:"Não foi possível consultar as fontes de vagas agora."});
+ const unique=new Map();successful.forEach(result=>result.value.jobs.forEach(job=>unique.set(job.guid,job)));
+ const jobs=[...unique.values()].sort((a,b)=>Number(b.pubDate||0)-Number(a.pubDate||0));
+ const hasMore=successful.some(result=>result.value.hasMore);
+ const maxAge=source==="remotive"?"21600":"3600";
+ res.setHeader("Cache-Control","public, s-maxage="+maxAge+", stale-while-revalidate="+maxAge);
+ res.setHeader("Vercel-CDN-Cache-Control","public, s-maxage="+maxAge+", stale-while-revalidate="+maxAge);
+ return res.status(200).json({source:successful.map(result=>result.value.source),fetchedAt:new Date().toISOString(),page,hasMore,sourcesFailed:results.length-successful.length,jobs});
 };
