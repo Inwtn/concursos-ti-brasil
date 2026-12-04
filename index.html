@@ -82,7 +82,58 @@ h1{font-size:clamp(34px,4.2vw,52px);line-height:1.05;letter-spacing:-.065em;marg
 @media(max-width:760px){.topbar-inner,.layout{width:calc(100% - 32px)}.topbar-inner{gap:20px}.nav{gap:14px}.sync-state{font-size:0}.sync-state:before{width:8px;height:8px}.layout{display:block;min-height:0}.filter-rail{padding:20px 0 18px;border-right:0;border-bottom:1px solid var(--line-strong);gap:12px}.filter-rail h2{margin:-6px 0 0;font-size:18px}.filter-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field:first-child{grid-column:1/-1}.rail-note{margin:0;padding-top:10px}.content{padding:23px 0 30px}.page-head{align-items:flex-start;flex-direction:column;gap:16px}.page-head h1{font-size:38px}.metrics{margin-bottom:15px}.metric{padding:13px 8px 14px 0;gap:6px;flex-direction:column}.metric+.metric{padding-left:12px}.metric strong{font-size:25px}.metric span{font-size:12px}.deadline{grid-template-columns:1fr;gap:5px;padding:12px}.deadline a{white-space:normal}.footer{grid-template-columns:1fr}.records{min-width:940px}}
 @media(max-width:420px){.topbar-inner,.layout{width:calc(100% - 24px)}.brand{font-size:12px}.nav{gap:10px;font-size:12px}.page-head h1{font-size:34px}.filter-form{grid-template-columns:1fr}.field:first-child{grid-column:auto}.metric span{font-size:11px}}
 </style>
-</head>
+<style>
+:root{--paper:#f4f6fb;--white:#ffffff;--ink:#17263f;--muted:#5c6a80;--line:#d7deeb;--line-strong:#aebbd0;--green:#2859df;--green-deep:#1d43b5;--green-pale:#e8eeff;--sand:#fff0df;--sand-ink:#a34d2e;--nav:#162541}
+.topbar{background:#162541;color:#fff;border-bottom:0}
+.brand{color:#fff}
+.logo{background:#2859df;color:#fff;border-color:#6685ed}
+.nav{color:#c7d1e3}
+.nav span{color:#fff;border-bottom-color:#ff765c}
+.nav a{color:#c7d1e3}
+.nav a:hover{color:#fff}
+.sync-state{color:#d7e0ef}
+.sync-state:before{background:#62d7a1}
+.filter-rail{background:#e9eeff;border-right-color:#c0cde8;padding-left:20px}
+.rail-kicker,.eyebrow,.meta-label{color:#52627e}
+.filter-rail h2{color:#172b4d}
+.field{color:#2c3f60}
+.field input,.field select{border-color:#b8c6e2;background:#fff}
+.field input:focus,.field select:focus{border-color:#2859df;box-shadow:0 0 0 2px #2859df24}
+.field select{background-image:linear-gradient(45deg,transparent 50%,#52627e 50%),linear-gradient(135deg,#52627e 50%,transparent 50%)}
+.rail-note{border-top-color:#bdcae4;color:#53647e}
+h1{color:#17263f}
+.lede{color:#53627a}
+.primary-link{background:#2859df;border-color:#2859df;color:#fff}
+.primary-link:hover{background:#1d43b5;border-color:#1d43b5}
+.metric strong{color:#2859df}
+.metric:nth-child(2) strong{color:#ed6b4d}
+.metric:nth-child(3) strong{color:#17263f}
+.deadline{background:#fff0df;border-left-color:#f1774e}
+.deadline-label{color:#a34d2e}
+.deadline p{color:#5d493e}
+.deadline p strong{color:#362b27}
+.deadline a{color:#b24d2d}
+.section-heading h2{color:#17263f}
+.result-count{color:#52627e}
+.table-wrap{border-top-color:#aebbd0}
+.records th{color:#56647c}
+.records td{border-top-color:#d7deeb;color:#45536a}
+.records tbody tr:hover td{background:#eff3ff}
+.status{color:#66738a}
+.status.aberto{color:#08775c}
+.status.previsto{color:#946416}
+.status.encerrado{color:#6b7688}
+.completion{color:#08775c}
+.completion.varies{color:#946416}
+.completion.unknown{color:#6b7688}
+.completion.yes{color:#08775c}
+.source{color:#244fc4;text-decoration-color:#99ace2}
+.source:hover{text-decoration-color:#244fc4}
+.footer{border-top-color:#d7deeb;color:#5c6a80}
+.footer a{color:#244fc4;text-decoration-color:#99ace2}
+@media(max-width:760px){.filter-rail{padding:20px 16px 18px}.content{background:transparent}}
+@media(max-width:420px){.filter-rail{padding:18px 12px}}
+</style></head>
 <body>
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="#" aria-label="Radar de concursos, início"><span class="logo" aria-hidden="true">R</span><span>RADAR / CONCURSOS</span></a><nav class="nav" aria-label="Navegação principal"><span>Editais</span><a href="https://chatgpt.com/space/page_815ed53c888081919f57c724a8caf2ee" target="_blank" rel="noopener">Acompanhamento</a></nav><div class="sync-state">Busca semanal ativa</div></div></header>
 <div class="layout">
