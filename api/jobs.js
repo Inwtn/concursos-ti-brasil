@@ -21,7 +21,7 @@ module.exports=async function handler(req,res){
  const sourceInput=String(one(req.query.source)||"all"),source=["all","himalayas","remotive"].includes(sourceInput)?sourceInput:"all";
  const q=String(one(req.query.q)||"").trim().slice(0,80),pageInput=Number.parseInt(one(req.query.page)||"1",10),page=Number.isFinite(pageInput)?Math.min(Math.max(pageInput,1),10):1;
  const seniorityValue=String(one(req.query.seniority)||""),employmentValue=String(one(req.query.employment_type)||""),seniority=SENIORITY.has(seniorityValue)?seniorityValue:"",employmentType=EMPLOYMENT.has(employmentValue)?employmentValue:"";
- const queries=q?[q]:DEFAULT_QUERIES;
+ const queries=q?q.split(/[,;\\n]+/).map(term=>term.trim()).filter(Boolean).slice(0,8):DEFAULT_QUERIES;
  const tasks=[];
  if(source==="all"||source==="himalayas")tasks.push(Promise.all(queries.map(term=>fetchHimalayas(term,page,seniority,employmentType))).then(groups=>({source:"Himalayas",jobs:groups.flat(),hasMore:groups.some(group=>group.length>=20)})));
  if(source==="all"||source==="remotive")tasks.push(fetchRemotive().then(jobs=>({source:"Remotive",jobs,hasMore:false})));
