@@ -295,7 +295,7 @@ async function loadNationalContests(){
   const data=await response.json();
   const merged=new Map();
   const key=j=>String(j.org||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()+"|"+String(j.title||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-  const defaults={fit:"after",status:"aberto",label:"Inscrições abertas",completed:"unknown",completedLabel:"Consultar edital",completedDetail:"Confira no edital quando comprovar a formação exigida.",sourceLabel:"Edital / página oficial"};\n  for(const job of data.records||[])merged.set(key(job),{...defaults,...job});
+  const defaults={fit:"after",status:"aberto",label:"Inscrições abertas",completed:"unknown",completedLabel:"Consultar edital",completedDetail:"Confira no edital quando comprovar a formação exigida.",sourceLabel:"Edital / página oficial"};for(const job of data.records||[])merged.set(key(job),{...defaults,...job});
   for(const job of jobs){const id=key(job);merged.set(id,{...(merged.get(id)||{}),...job})}
   jobs=[...merged.values()];
   const updated=data.updatedAt?new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Sao_Paulo"}).format(new Date(data.updatedAt)):"data não informada";
