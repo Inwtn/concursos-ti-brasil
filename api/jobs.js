@@ -2,7 +2,8 @@ const DEFAULT_QUERIES = ["software engineer","software developer","desenvolvedor
 const ROLE_PATTERN = /software engineer|software developer|software development engineer|developer|desenvolvedor|programador|programmer|full.?stack|front.?end|back.?end|mobile developer|engenheir[oa].{0,20}(software|desenvolvimento)/i;
 const SENIORITY = new Set(["Entry-level","Mid-level","Senior","Manager","Director","Executive"]);
 const EMPLOYMENT = new Set(["Full Time","Part Time","Contractor","Temporary","Intern","Volunteer","Other"]);
-const REMOTIVE_CATEGORY = /software|development|data and analytics|devops|sysadmin|quality assurance|\bqa\b|engineering/i;\nfunction acceptsBrazil(location){const value=String(location||"").toLowerCase();return !value||/worldwide|anywhere|global|brazil|brasil|latam|latin america|americas|south america/i.test(value)}
+const REMOTIVE_CATEGORY = /software|development|data and analytics|devops|sysadmin|quality assurance|\bqa\b|engineering/i;
+function acceptsBrazil(location){const value=String(location||"").toLowerCase();return !value||/worldwide|anywhere|global|brazil|brasil|latam|latin america|americas|south america/i.test(value)}
 let remotiveCache = null;
 let remotiveFetchedAt = 0;
 function one(value){return Array.isArray(value)?value[0]:value}
