@@ -1,0 +1,176 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const FEED_URL = "https://www.vagalix.com.br/dados/concursos-abertos.json";
+const USER_AGENT = "Mozilla/5.0 (compatible; RadarConcursos/1.0; +https://concursos-ti-brasil.vercel.app)";
+const OUTPUT = process.argv[2] || "data/national-contests.json";
+const CONCURRENCY = 12;
+const TIMEOUT_MS = 18000;
+
+function normalize(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function textCells(line) {
+  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(x => x.trim().replace(/<[^>]+>/g, "").replace(/\*\*/g, ""));
+}
+function parseTables(markdown) {
+  const rows = [];
+  let header = null;
+  for (const line of markdown.split(/\r?\n/)) {
+    if (!line.trim().startsWith("|")) {
+      if (!line.trim()) header = null;
+      continue;
+    }
+    const cells = textCells(line);
+    const n = cells.map(normalize);
+    const titleIndex = n.findIndex(x => /^(cargo|cargo\/ocupacao|cargo ocupacao|vaga|funcao|funcao\/cargo)$/.test(x));
+    const reqIndex = n.findIndex(x => /requisito|escolaridade|formacao/.test(x));
+    if (titleIndex >= 0 && reqIndex >= 0) {
+      header = { names: n, titleIndex, reqIndex };
+      continue;
+    }
+    if (!header || cells.length < header.names.length || /^[-: ]+$/.test(cells.join(""))) continue;
+    const get = patterns => {
+      const idx = header.names.findIndex(name => patterns.some(pattern => pattern.test(name)));
+      return idx >= 0 ? (cells[idx] || "") : "";
+    };
+    const title = cells[header.titleIndex] || "";
+    const requirement = cells[header.reqIndex] || "";
+    if (!title) continue;
+    rows.push({
+      title,
+      requirement,
+      vacancies: get([/vagas?/, /quantidade/]),
+      salary: get([/salario/, /remuneracao/, /vencimento/]),
+      workload: get([/jornada/, /carga horaria/, /horas/]),
+      duties: get([/atribuicoes/, /atividades/, /descricao do cargo/, /resumo das atividades/])
+    });
+  }
+  return rows;
+}
+function formatDate(value) {
+  if (!value) return "";
+  const parts = value.split("-");
+  return parts.length === 3 ? parts[2] + "/" + parts[1] + "/" + parts[0] : value;
+}
+function classify(job) {
+  const title = normalize(job.title);
+  const requirement = normalize(job.requirement);
+  const journalismTitle = /\b(jornalista|jornalismo)\b/.test(title);
+  const technologyTitle = /\b(ti|tic)\b|tecnologia da informacao|informatica|sistemas de informacao|analista de sistemas|desenvolvedor|programador|programacao|engenheiro de software|engenharia de software|infraestrutura de redes|suporte de ti|ciencia da computacao|computacao/.test(title);
+  const journalismAccepted = /\bjornalismo\b|\bjornalista\b/.test(requirement);
+  const adsAccepted = /analise.{0,40}desenvolvimento.{0,40}de sistemas|\bads\b/.test(requirement);
+  const anyDegree = /qualquer (curso )?(area|curso|graduacao|formacao)|curso superior.{0,50}qualquer|graduacao.{0,50}qualquer|nivel superior.{0,50}qualquer|superior completo.{0,50}qualquer/.test(requirement);
+  const relatedIT = /(tecnologia da informacao|informatica|computacao|sistemas de informacao|analise e desenvolvimento de sistemas).{0,70}(areas? correlatas?|areas? afins?|areas? relacionadas?)/.test(requirement);
+  if (journalismTitle) return { category: "jornalismo", matchType: "jornalismo", matchLabel: "Cargo de Jornalismo", acceptedEducationTags: ["Jornalismo"] };
+  if (technologyTitle) return { category: "tecnologia", matchType: "tecnologia", matchLabel: "Cargo de Tecnologia", acceptedEducationTags: ["Tecnologia"] };
+  if (journalismAccepted || adsAccepted || anyDegree || relatedIT) {
+    const tags = [];
+    if (journalismAccepted) tags.push("Jornalismo");
+    if (adsAccepted) tags.push("ADS");
+    if (anyDegree) tags.push("Qualquer curso superior");
+    if (relatedIT) tags.push("ADS? confirmar com a banca");
+    const matchType = anyDegree ? "any_degree" : relatedIT && !adsAccepted && !journalismAccepted ? "manual_review" : journalismAccepted && adsAccepted ? "journalism_ads" : journalismAccepted ? "journalism" : adsAccepted ? "ads" : "manual_review";
+    const matchLabel = anyDegree ? "Qualquer curso superior" : relatedIT && !adsAccepted && !journalismAccepted ? "Revisar equivalência do curso" : journalismAccepted && adsAccepted ? "Aceita Jornalismo e ADS" : journalismAccepted ? "Aceita Jornalismo" : adsAccepted ? "Aceita ADS" : "Revisar equivalência do curso";
+    return { category: "outros", matchType, matchLabel, acceptedEducationTags: tags };
+  }
+  return null;
+}
+async function fetchText(url, accept) {
+  const response = await fetch(url, {
+    headers: { "user-agent": USER_AGENT, accept: accept || "text/markdown" },
+    signal: AbortSignal.timeout(TIMEOUT_MS)
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status + " para " + url);
+  return response.text();
+}
+async function mapLimit(items, limit, mapper) {
+  const output = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (true) {
+      const index = next++;
+      if (index >= items.length) return;
+      try { output[index] = await mapper(items[index]); }
+      catch (error) { output[index] = { _error: String(error?.message || error) }; }
+    }
+  }));
+  return output;
+}
+const feed = JSON.parse(await fetchText(FEED_URL, "application/json"));
+const referenceDate = feed.data_referencia || new Date().toISOString().slice(0, 10);
+const open = (feed.concursos || []).filter(item => item.inscricao_fim && item.inscricao_fim >= referenceDate);
+const details = await mapLimit(open, CONCURRENCY, async item => {
+  const markdownUrl = String(item.url || "").replace(/\/+$/, "") + "/index.md";
+  const markdown = await fetchText(markdownUrl);
+  return { item, roles: parseTables(markdown) };
+});
+const records = [];
+let errors = 0;
+for (const detail of details) {
+  if (!detail || detail._error) { errors++; continue; }
+  for (const role of detail.roles) {
+    const match = classify(role);
+    if (!match) continue;
+    const source = detail.item.edital_url || detail.item.url;
+    const salary = role.salary || (detail.item.salario_min != null && detail.item.salario_max != null
+      ? (detail.item.salario_min === detail.item.salario_max ? "Faixa do edital: R$ " + detail.item.salario_min : "Faixa do edital: R$ " + detail.item.salario_min + " a R$ " + detail.item.salario_max)
+      : "Consulte o edital");
+    const vacancies = role.vacancies || (detail.item.cadastro_reserva ? "Cadastro de reserva; consulte o edital por cargo" : detail.item.vagas != null ? "Total do concurso: " + detail.item.vagas + "; consulte o edital por cargo" : "Consulte o edital");
+    const dateParts = [];
+    if (detail.item.inscricao_inicio || detail.item.inscricao_fim) dateParts.push("Inscrições: " + formatDate(detail.item.inscricao_inicio) + " a " + formatDate(detail.item.inscricao_fim));
+    if (detail.item.prova) dateParts.push("Prova: " + formatDate(detail.item.prova));
+    records.push({
+      category: match.category,
+      region: String(detail.item.uf || "BR").toLowerCase(),
+      ufs: detail.item.uf ? [detail.item.uf] : [],
+      fit: "after",
+      status: "aberto",
+      label: "Inscrições abertas",
+      title: role.title,
+      org: detail.item.orgao,
+      city: [detail.item.cidade, detail.item.uf].filter(Boolean).join(" · ") || "Brasil",
+      date: dateParts.join(" · ") || "Confira o cronograma no edital",
+      startDate: detail.item.inscricao_inicio || "",
+      deadlineDate: detail.item.inscricao_fim || "",
+      salary,
+      bank: detail.item.banca || "Não informada",
+      vacancies,
+      sphere: detail.item.esfera || "Consulte o edital",
+      education: role.requirement || "Consulte o edital para a formação exigida.",
+      areas: match.acceptedEducationTags,
+      duties: role.duties || "Atribuições completas não constam no resumo nacional; consulte o edital oficial.",
+      completed: "unknown",
+      completedLabel: "Consultar edital",
+      completedDetail: "Confira no edital quando comprovar a formação exigida.",
+      source,
+      sourceLabel: "Edital / página oficial",
+      acceptedEducationTags: match.acceptedEducationTags,
+      matchType: match.matchType,
+      matchLabel: match.matchLabel,
+      manualReview: match.matchType === "manual_review",
+      editalText: role.requirement || "Requisito de formação não identificado no resumo automático; consulte o edital.",
+      nationalSource: "Vagalix · fontes oficiais"
+    });
+  }
+}
+const output = {
+  source: "Vagalix",
+  sourceUrl: "https://www.vagalix.com.br/dados/",
+  license: "CC BY 4.0",
+  attribution: "Fonte: Vagalix (vagalix.com.br), dados abertos sob licença CC BY 4.0",
+  referenceDate,
+  updatedAt: feed.atualizado_em || new Date().toISOString(),
+  openContestsReviewed: open.length,
+  detailPagesFailed: errors,
+  records
+};
+fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
+fs.writeFileSync(OUTPUT, JSON.stringify(output, null, 2) + "\n");
+console.log(JSON.stringify({ referenceDate, openContestsReviewed: open.length, detailPagesFailed: errors, records: records.length, byCategory: records.reduce((acc, item) => (acc[item.category] = (acc[item.category] || 0) + 1, acc), {}) }));
+
