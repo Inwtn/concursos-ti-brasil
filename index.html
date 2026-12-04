@@ -293,7 +293,7 @@ function normalizedContestKey(value){return String(value||"").normalize("NFD").r
 async function loadNationalContests(){
  const note=document.querySelector("#national-sync");
  try{
-  const response=await fetch("./data/national-contests.json",{cache:"no-store"});
+  const response=await fetch("./data/national-contests.json",{cache:"no-store",signal:AbortSignal.timeout(12000)});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const data=await response.json();
   const merged=new Map();
@@ -303,7 +303,7 @@ async function loadNationalContests(){
   jobs=[...merged.values()];
   const updated=data.updatedAt?new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Sao_Paulo"}).format(new Date(data.updatedAt)):"data não informada";
   const total=(data.records||[]).length;
-  note.innerHTML="Base nacional atualizada em "+esc(updated)+" · "+total+" cargos identificados em editais com inscrição aberta ou prevista. Fonte: <a href=\\"https://www.vagalix.com.br/dados/\\" target=\\"_blank\\" rel=\\"noopener\\">Vagalix</a> (CC BY 4.0). Confirme requisitos e prazos no edital oficial.";
+  note.innerHTML="Base nacional atualizada em "+esc(updated)+" · "+total+" cargos identificados em editais com inscrição aberta ou prevista. Fonte: <a href=\"https://www.vagalix.com.br/dados/\\" target=\\"_blank\\" rel=\\"noopener\\">Vagalix</a> (CC BY 4.0). Confirme requisitos e prazos no edital oficial.";
   nationalDataLoaded=true;
   render();
  }catch(error){
