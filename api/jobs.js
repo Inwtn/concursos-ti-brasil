@@ -1,7 +1,7 @@
 const DEFAULT_QUERIES = ["software engineer","software developer","desenvolvedor","programador","full stack developer"];
 const ROLE_PATTERN = /software engineer|software developer|software development engineer|developer|desenvolvedor|programador|programmer|full.?stack|front.?end|back.?end|mobile developer|engenheir[oa].{0,20}(software|desenvolvimento)/i;
 const SENIORITY = new Set(["Entry-level","Mid-level","Senior","Manager","Director","Executive"]);
-const EMPLOYMENT = new Set(["Full Time","Part Time","Contractor","Temporary","Intern","Volunteer","Other"]);
+const EMPLOYMENT = new Set(["Full Time","Part Time","Contractor","Temporary","Intern","Volunteer","Other"]);\nconst REMOTIVE_CATEGORY = /software|development|data and analytics|devops|sysadmin|quality assurance|\bqa\b|engineering/i;\nfunction acceptsBrazil(location){const value=String(location||"").toLowerCase();return !value||/worldwide|anywhere|global|brazil|brasil|latam|latin america|americas|south america/i.test(value)}
 let remotiveCache = null;
 let remotiveFetchedAt = 0;
 function one(value){return Array.isArray(value)?value[0]:value}
@@ -13,7 +13,7 @@ async function fetchHimalayas(query,page,seniority,employmentType){
 async function fetchRemotive(){
  if(remotiveCache&&Date.now()-remotiveFetchedAt<6*60*60*1000)return remotiveCache;
  const response=await fetch("https://remotive.com/api/remote-jobs?category=software-dev&limit=100",{headers:{accept:"application/json"},signal:AbortSignal.timeout(12000)});if(!response.ok)throw new Error("Remotive respondeu "+response.status);const payload=await response.json();
- remotiveCache=(payload.jobs||[]).map(job=>({guid:"remotive-"+job.id,title:job.title,companyName:job.company_name||"",excerpt:job.description||"",categories:[job.category||"Software development"],seniority:"",employmentType:job.job_type||"",location:job.candidate_required_location||"Remoto",salaryText:job.salary||"",pubDate:job.publication_date?Math.floor(new Date(job.publication_date).getTime()/1000):0,applicationLink:job.url,sourceUrl:job.url,sourceKey:"Remotive"})).filter(job=>job.title&&job.applicationLink);
+ remotiveCache=(payload.jobs||[]).filter(job=>REMOTIVE_CATEGORY.test(job.category||"")&&acceptsBrazil(job.candidate_required_location)).map(job=>({guid:"remotive-"+job.id,title:job.title,companyName:job.company_name||"",excerpt:job.description||"",categories:[job.category||"Software development"],seniority:"",employmentType:job.job_type||"",location:job.candidate_required_location||"Remoto",salaryText:job.salary||"",pubDate:job.publication_date?Math.floor(new Date(job.publication_date).getTime()/1000):0,applicationLink:job.url,sourceUrl:job.url,sourceKey:"Remotive"})).filter(job=>job.title&&job.applicationLink);
  remotiveFetchedAt=Date.now();return remotiveCache;
 }
 module.exports=async function handler(req,res){
