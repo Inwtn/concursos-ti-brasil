@@ -5,268 +5,170 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Concursos públicos por área | Radar de concursos</title>
 <meta name="description" content="Acompanhe concursos públicos de Tecnologia, Jornalismo, Farmácia e oportunidades para diferentes formações em todo o Brasil.">
+<meta name="theme-color" content="#0f262e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-:root{--paper:#f4f7f4;--white:#fff;--ink:#203029;--muted:#647269;--line:#d8e1da;--line-strong:#aebdb2;--green:#506c59;--green-deep:#344c3b;--green-pale:#e5eee7;--sand:#f0efe7;--sand-ink:#6e674f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Manrope",sans-serif}
-a{color:inherit}
-.topbar{height:62px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center}
-.topbar-inner{width:calc(100% - 40px);max-width:1600px;margin:auto;display:flex;align-items:center;gap:32px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.logo{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--green);color:var(--green);font:600 13px "IBM Plex Mono",monospace}
-.nav{align-self:stretch;display:flex;align-items:center;gap:24px;font-size:13px;color:var(--muted)}
-.nav a,.nav span{text-decoration:none;white-space:nowrap}
-.nav span{height:100%;display:flex;align-items:center;border-bottom:2px solid var(--green);color:var(--green-deep);font-weight:700}
-.nav a:hover,.footer a:hover{text-decoration:underline;text-underline-offset:3px}
-.sync-state{margin-left:auto;display:flex;align-items:center;gap:9px;color:var(--muted);font:500 11px "IBM Plex Mono",monospace;letter-spacing:.02em;text-transform:uppercase}
-.sync-state:before{content:"";width:7px;height:7px;background:#7f9b83;display:block}
-.layout{width:calc(100% - 40px);max-width:1600px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 62px)}
-.filter-rail{padding:38px 25px 30px 0;border-right:1px solid var(--line-strong);display:flex;flex-direction:column;gap:19px}
-.rail-kicker,.eyebrow,.meta-label{margin:0;color:var(--muted);font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-.filter-rail h2{font-size:20px;line-height:1.25;letter-spacing:-.035em;margin:-12px 0 0;font-weight:700}
-.filter-form{display:grid;gap:17px}
-.field{display:grid;gap:6px;color:#46564b;font-size:13px;font-weight:700}
-.field input,.field select{width:100%;height:42px;border:1px solid var(--line-strong);border-radius:0;background:var(--white);color:var(--ink);font:14px "Manrope",sans-serif;padding:0 11px;outline:none}
-.field input::placeholder{color:#87948a}
-.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 2px #506c5920}
-.field select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,#647269 50%),linear-gradient(135deg,#647269 50%,transparent 50%);background-position:calc(100% - 16px) 18px,calc(100% - 12px) 18px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
-.rail-note{margin:auto 0 0;border-top:1px solid var(--line-strong);padding-top:14px;color:var(--muted);font-size:12px;line-height:1.55}
-.content{min-width:0;padding:38px 0 36px 36px}
-.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-bottom:22px;border-bottom:1px solid var(--line-strong)}
-.page-head-copy{max-width:700px}
-.eyebrow{margin-bottom:10px}
-h1{font-size:clamp(34px,4.2vw,52px);line-height:1.05;letter-spacing:-.065em;margin:0;font-weight:700;color:#203029}
-.lede{max-width:590px;margin:13px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
-.head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.secondary-link{display:inline-flex;align-items:center;min-height:42px;padding:0 13px;border:1px solid var(--line-strong);color:var(--green-deep);text-decoration:none;font-size:12px;font-weight:700}.secondary-link:hover{background:var(--green-pale)}.primary-link{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;background:var(--green);color:white;text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--green)}
-.primary-link:hover{background:var(--green-deep);border-color:var(--green-deep)}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line-strong);margin-bottom:18px}
-.metric{padding:16px 18px 17px 0;display:flex;align-items:baseline;gap:10px}
-.metric+.metric{border-left:1px solid var(--line);padding-left:20px}
-.metric strong{font:500 30px/1 "IBM Plex Mono",monospace;color:var(--green-deep);letter-spacing:-.07em}
-.metric span{font-size:13px;color:var(--muted)}
-.deadline{display:grid;grid-template-columns:145px minmax(0,1fr) auto;align-items:center;gap:16px;padding:13px 15px;margin:0 0 23px;background:var(--sand);border-left:3px solid #b7b39b}
-.deadline-label{font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--sand-ink)}
-.deadline p{margin:0;font-size:13px;line-height:1.5;color:#454438}
-.deadline p strong{color:#2f322c}
-.deadline a{font-size:12px;font-weight:700;color:var(--green-deep);white-space:nowrap;text-decoration:none}
-.deadline a:hover{text-decoration:underline;text-underline-offset:3px}
-.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px}
-.section-heading h2{margin:0;font-size:19px;letter-spacing:-.035em;font-weight:700}
-.result-count{color:var(--muted);font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase}
-.table-wrap{overflow:auto;border-top:1px solid var(--line-strong)}
-.records{width:100%;min-width:990px;border-collapse:collapse;text-align:left}
-.records th{padding:11px 12px 10px 0;background:transparent;color:#647269;font:500 10px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
-.records td{padding:14px 12px 15px 0;border-top:1px solid var(--line);vertical-align:top;color:#48564d;font-size:13px;line-height:1.5}
-.records tbody tr:hover td{background:#eef3ef}
-.status{display:inline-block;color:var(--green-deep);font:600 11px "IBM Plex Mono",monospace;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
-.status.aberto{color:#42634b}
-.status.previsto{color:#716d54}
-.status.encerrado{color:#727c74}
-.record-title{color:#26352c;font-size:14px;line-height:1.4;font-weight:700}
-.org{margin-top:3px;color:#738077;font-size:12px}
-.record-meta{margin-top:4px;color:#738077;font:500 12px/1.5 'Manrope',sans-serif;overflow-wrap:anywhere}.cell-title{display:block;color:#35443a;font-weight:600}
-.requirements{max-width:250px;color:#58665d;line-height:1.5}
-.completion{display:block;color:#405f48;font-size:12px;font-weight:700}
-.completion.varies{color:#716d54}
-.completion.unknown{color:#727c74}
-.completion.yes{color:#405f48}
-.source{display:inline-block;color:var(--green-deep);font-size:12px;font-weight:700;text-decoration:underline;text-decoration-color:#b4c1b7;text-underline-offset:3px;white-space:nowrap}
-.source:hover{text-decoration-color:currentColor}
-.empty{padding:30px 12px;text-align:center;color:var(--muted)}
-.footer{display:grid;grid-template-columns:1fr auto;gap:16px;margin-top:15px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.5}
-.footer span{max-width:620px}
-.footer a{color:var(--green-deep);font-weight:700;text-decoration:underline;text-decoration-color:#b4c1b7;text-underline-offset:3px}
-@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)}.filter-rail{padding-right:18px}.content{padding-left:24px}.records{min-width:950px}}
-@media(max-width:760px){.topbar-inner,.layout{width:calc(100% - 32px)}.topbar-inner{gap:20px}.nav{gap:14px}.sync-state{font-size:0}.sync-state:before{width:8px;height:8px}.layout{display:block;min-height:0}.filter-rail{padding:20px 0 18px;border-right:0;border-bottom:1px solid var(--line-strong);gap:12px}.filter-rail h2{margin:-6px 0 0;font-size:18px}.filter-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field:first-child{grid-column:1/-1}.rail-note{margin:0;padding-top:10px}.content{padding:23px 0 30px}.page-head{align-items:flex-start;flex-direction:column;gap:16px}.head-actions{justify-content:flex-start}.page-head h1{font-size:38px}.metrics{margin-bottom:15px}.metric{padding:13px 8px 14px 0;gap:6px;flex-direction:column}.metric+.metric{padding-left:12px}.metric strong{font-size:25px}.metric span{font-size:12px}.deadline{grid-template-columns:1fr;gap:5px;padding:12px}.deadline a{white-space:normal}.footer{grid-template-columns:1fr}.records{min-width:940px}}
-@media(max-width:420px){.topbar-inner,.layout{width:calc(100% - 24px)}.brand{font-size:12px}.nav{gap:10px;font-size:12px}.page-head h1{font-size:34px}.filter-form{grid-template-columns:1fr}.field:first-child{grid-column:auto}.metric span{font-size:11px}}
-</style>
-<style>
-:root{--paper:#f4f6fb;--white:#ffffff;--ink:#17263f;--muted:#5c6a80;--line:#d7deeb;--line-strong:#aebbd0;--green:#2859df;--green-deep:#1d43b5;--green-pale:#e8eeff;--sand:#fff0df;--sand-ink:#a34d2e;--nav:#162541}
-.topbar{background:#162541;color:#fff;border-bottom:0}
-.brand{color:#fff}
-.logo{background:#2859df;color:#fff;border-color:#6685ed}
-.nav{color:#c7d1e3}
-.nav span{color:#fff;border-bottom-color:#ff765c}
-.nav a{color:#c7d1e3}
-.nav a:hover{color:#fff}
-.sync-state{color:#d7e0ef}
-.sync-state:before{background:#62d7a1}
-.filter-rail{background:#e9eeff;border-right-color:#c0cde8;padding-left:20px}
-.rail-kicker,.eyebrow,.meta-label{color:#52627e}
-.filter-rail h2{color:#172b4d}
-.field{color:#2c3f60}
-.field input,.field select{border-color:#b8c6e2;background:#fff}
-.field input:focus,.field select:focus{border-color:#2859df;box-shadow:0 0 0 2px #2859df24}
-.field select{background-image:linear-gradient(45deg,transparent 50%,#52627e 50%),linear-gradient(135deg,#52627e 50%,transparent 50%)}
-.rail-note{border-top-color:#bdcae4;color:#53647e}
-h1{color:#17263f}
-.lede{color:#53627a}
-.primary-link{background:#2859df;border-color:#2859df;color:#fff}
-.primary-link:hover{background:#1d43b5;border-color:#1d43b5}
-.metric strong{color:#2859df}
-.metric:nth-child(2) strong{color:#ed6b4d}
-.metric:nth-child(3) strong{color:#17263f}
-.deadline{background:#fff0df;border-left-color:#f1774e}
-.deadline-label{color:#a34d2e}
-.deadline p{color:#5d493e}
-.deadline p strong{color:#362b27}
-.deadline a{color:#b24d2d}
-.section-heading h2{color:#17263f}
-.result-count{color:#52627e}
-.table-wrap{border-top-color:#aebbd0}
-.records th{color:#56647c}
-.records td{border-top-color:#d7deeb;color:#45536a}
-.records tbody tr:hover td{background:#eff3ff}
-.status{color:#66738a}
-.status.aberto{color:#08775c}
-.status.previsto{color:#946416}
-.status.encerrado{color:#6b7688}
-.completion{color:#08775c}
-.completion.varies{color:#946416}
-.completion.unknown{color:#6b7688}
-.completion.yes{color:#08775c}
-.source{color:#244fc4;text-decoration-color:#99ace2}
-.source:hover{text-decoration-color:#244fc4}
-.footer{border-top-color:#d7deeb;color:#5c6a80}
-.footer a{color:#244fc4;text-decoration-color:#99ace2}
-@media(max-width:760px){.filter-rail{padding:20px 16px 18px}.content{background:transparent}}
-@media(max-width:420px){.filter-rail{padding:18px 12px}}
-</style><style>
-:root{--paper:#f4f7f5;--white:#fff;--ink:#1c2b33;--muted:#63727a;--line:#d9e2df;--line-strong:#b9c8c2;--green:#16745f;--green-deep:#105847;--green-pale:#eaf3ef;--sand:#fff4e8;--sand-ink:#865528;--nav:#17313b}
-.topbar{background:#17313b;color:#fff}
-.logo{background:#19765f;border-color:#4fa58c;color:#fff}
-.nav span{border-bottom-color:#54c6a2}
-.primary-link{background:#16745f;border-color:#16745f}
-.primary-link:hover{background:#105847;border-color:#105847}
-.filter-rail{background:#f8faf9;border-right-color:#d4dfda}
-.field{color:#33464b}
-.field input,.field select{border-color:#bccbc6;background:#fff}
-.field input:focus,.field select:focus{border-color:#16745f;box-shadow:0 0 0 2px #16745f22}
-.metric strong{color:#16745f}
-.metric:nth-child(2) strong{color:#c7783e}
-.deadline{background:#fff4e8;border-left-color:#db9556}
-.deadline-label{color:#865528}
-.deadline p strong{color:#493526}
-.deadline a{color:#895628}
-.source{color:#105847}
-.field select{
-  color-scheme:light!important;appearance:none!important;-webkit-appearance:none!important;
-  background-color:#fff!important;color:#263940!important;border:1px solid #b9c8c2!important;
-  padding-right:36px!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23105847' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E")!important;
-  background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 12px!important;box-shadow:none
-}
-.field select:focus{border-color:#16745f!important;box-shadow:0 0 0 2px #16745f22!important;outline:none!important}
-.field select option{background:#fff!important;color:#263940!important}
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:calc(100vh - 60px)}
 
-.duty-tags{display:flex;flex-wrap:wrap;gap:4px;max-width:260px;margin-bottom:7px}
-.duty-tags span{display:inline-block;padding:2px 5px;border:1px solid #c9d6d1;color:#53635f;font:500 10px/1.35 "IBM Plex Mono",monospace}
-.job-details{min-width:190px;max-width:300px;color:#35464a;font-size:12px;line-height:1.5}
-.job-details summary{color:#105847;font-weight:700;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:#b9c8c2;text-underline-offset:3px}
-.job-details summary::-webkit-details-marker{display:none}
-.job-details summary:after{content:" +";font-family:"IBM Plex Mono",monospace;text-decoration:none}
-.job-details[open] summary:after{content:" −"}
-.job-details p{margin:7px 0 0;color:#526269;min-width:220px;max-width:300px}
-.monitoring-note{margin-top:28px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:20px 0 22px}
-.monitoring-note .eyebrow{margin-bottom:6px}
-.monitoring-note h2{margin:0;color:var(--ink);font-size:20px;letter-spacing:-.03em}
-.monitoring-note p:not(.eyebrow){max-width:740px;margin:8px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
-.monitoring-note a{color:var(--green-deep);font-size:12px;font-weight:700;text-decoration:underline;text-decoration-color:#b4c1b7;text-underline-offset:3px}
+/* Filtros */
+.filters{background:var(--paper);border-right:1px solid var(--line)}
+.filters>summary{display:none}
+.filters-body{position:sticky;top:0;padding:28px 24px 32px}
+.filters-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.filters-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.filter-form{display:grid;gap:14px}
+.rail-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55}
 
-.save-job,.calendar-button,.refresh-button,.search-button,.load-more{border:1px solid var(--line-strong);border-radius:0;background:#fff;color:var(--green-deep);font:600 11px "Manrope",sans-serif;padding:6px 9px;cursor:pointer}
-.save-job{margin-top:6px;padding:3px 6px}
-.calendar-button{display:block;margin-top:7px}
-.favorite-toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:600}
-.favorite-toggle input{accent-color:var(--green);width:15px;height:15px}
+/* Conteúdo */
+.content{min-width:0;max-width:1360px;padding:32px 40px 56px}
+.summary{margin:18px 0 0;color:var(--ink-2);font-size:15px}
+.summary strong{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px 0 16px}
+.contest-tabs{display:inline-flex;gap:2px;padding:4px;background:var(--paper);border-radius:12px}
+.contest-tabs button{min-height:34px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}
+.contest-tabs button:hover{background:var(--surface-2);color:var(--ink)}
+.contest-tabs button[aria-selected=true]{background:var(--petrol-800);color:#fff}
+
+.deadline{display:flex;align-items:flex-start;gap:10px;max-width:900px;margin:0 0 32px}
 .deadline[hidden]{display:none}
-.tech-section{margin-top:38px;border-top:2px solid var(--green-deep);padding-top:22px}
-.tech-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:17px}
-.tech-heading .eyebrow{margin-bottom:6px}
-.tech-heading h2{font-size:clamp(23px,3vw,32px);line-height:1.15;letter-spacing:-.04em;margin:0;color:var(--ink)}
-.tech-intro{margin:8px 0 0;color:var(--muted);font-size:13px;max-width:680px}
-.refresh-button{white-space:nowrap}
-.tech-filters{display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(130px,.8fr) minmax(140px,.8fr) auto;gap:12px;align-items:end;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tech-filters .field{font-size:12px}
-.search-button{background:var(--green);border-color:var(--green);color:white;min-height:42px;padding:0 16px;font-size:12px}
-.tech-favorite-toggle{grid-column:1/-1}
-.tech-results-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:14px 0 8px}
-.tech-updated{font:500 11px "IBM Plex Mono",monospace;color:var(--muted)}
-.tech-row{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(160px,.9fr);gap:9px 22px;padding:17px 0;border-top:1px solid var(--line)}
-.tech-row:first-child{border-top:1px solid var(--line-strong)}
-.tech-row-main{min-width:0}
-.tech-title{font-weight:800;color:var(--ink);font-size:16px;line-height:1.3}
-.tech-company{color:var(--muted);font-size:13px;margin-top:3px}
-.tech-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.tech-tags span{border:1px solid var(--line);padding:2px 6px;color:var(--muted);font:500 10px "IBM Plex Mono",monospace}
-.tech-row-data{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;align-content:start;color:var(--muted);font-size:11px}
-.tech-excerpt{grid-column:1/-1;margin:0;color:#536269;font-size:12px;line-height:1.55;max-width:900px}
-.tech-row-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.apply-link{color:var(--green-deep);font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.provider-link{margin-left:auto;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px}
-.no-apply{color:var(--muted);font-size:11px}
-.loading-line,.error-line{padding:16px 0;color:var(--muted);font-size:13px}
-.error-line{color:#9d3f31}
-.source-note{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px;line-height:1.5}
-.source-note a{color:var(--green-deep);font-weight:700}
-.tech-section .empty{padding:18px 0;text-align:left}
-@media(max-width:760px){
- .filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}
- .records{min-width:0;border-collapse:collapse}
- .records thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
- .records tbody,.records tr,.records td{display:block;width:100%}
- .records tr{border:1px solid var(--line-strong);margin:0 0 13px;padding:5px 10px}
- .records td{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line)}
- .records td:first-child{border-top:0}
- .records td:before{content:attr(data-label);color:var(--muted);font:500 10px "IBM Plex Mono",monospace;text-transform:uppercase}
- .records td .job-details,.records td .job-details p{min-width:0}
- .records .empty-row td{display:block;text-align:left}
- .records .empty-row td:before{content:none}
- .tech-heading{align-items:flex-start;flex-direction:column}
- .tech-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tech-filters .field:first-child{grid-column:1/-1}
- .tech-filters .search-button{grid-column:1/-1}
- .tech-row{grid-template-columns:1fr}
- .tech-row-data{grid-template-columns:1fr 1fr}
- .tech-excerpt,.tech-row-actions{grid-column:1}
- .tech-results-head{align-items:flex-start;flex-direction:column}
- .provider-link{margin-left:0}
+.deadline>.icon{width:18px;height:18px;margin-top:3px;color:var(--amber-600)}
+.deadline-text{min-width:0;font-size:15px;line-height:1.6}
+.deadline-label{color:var(--amber-700);font-weight:600}
+.deadline p{display:inline;margin:0;color:var(--ink-2)}
+.deadline a{display:inline-flex;align-items:center;gap:5px;margin-left:6px;color:var(--teal-700);font-weight:600;white-space:nowrap}
+.deadline a .icon{width:14px;height:14px}
+
+.demo-note{margin:0 0 16px;padding:10px 14px;border-radius:var(--r-md);background:var(--slate-100);color:var(--ink-2);font-size:13.5px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.section-heading h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.015em}
+.result-count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* Tabela */
+.table-wrap{overflow:auto}
+.records{width:100%;min-width:980px;border-collapse:collapse;text-align:left}
+.records th{position:sticky;top:0;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line-2);color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+.records td{padding:16px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2);font-size:14px;line-height:1.5}
+.records tbody tr:first-child td{border-top:0}
+.records tbody tr{transition:background-color .15s}
+.records th:first-child,.records td:first-child{padding-left:0}
+.records tbody tr:hover .record-title{color:var(--teal-800)}
+.col-main{width:23%;min-width:220px}
+.record-title{margin-top:8px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.005em}
+.org{margin-top:2px;color:var(--muted);font-size:13.5px}
+.record-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13px}
+.city{color:var(--ink);font-weight:500}
+.date-lines{display:grid;gap:1px;color:var(--ink-2);font-size:13.5px}
+.date-lines span:first-child{color:var(--ink);font-weight:500}
+.window{width:130px;margin-top:10px}
+.window-track{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.window-fill{height:100%;border-radius:2px;background:var(--teal-600)}
+.window-label{margin-top:6px;color:var(--teal-800);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.window.urgent .window-fill{background:var(--amber-600)}
+.window.urgent .window-label{color:var(--amber-700)}
+.window.soon .window-label{color:var(--amber-700)}
+.window.closed .window-label{color:var(--muted);font-weight:500}
+.calendar-button{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:0;border:0;background:none;color:var(--teal-700);font-size:13px;font-weight:600;cursor:pointer}
+.calendar-button:hover{text-decoration:underline}
+.salary{color:var(--ink);font-weight:600}
+.requirements{margin:0;max-width:30ch;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.match-label{display:inline-block;margin-top:8px}
+.completion{display:block;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--teal-800)}
+.completion.varies{color:var(--amber-700)}
+.completion.unknown{color:var(--slate-600)}
+.completion+.org{font-size:13px}
+.duty-cell .tags{max-width:200px;margin-bottom:8px}
+.duty-cell .more{max-width:300px}
+.duty-cell .more summary{white-space:nowrap}
+.source{display:inline-flex;align-items:flex-start;gap:6px;max-width:120px;color:var(--teal-700);font-size:14px;font-weight:600;text-decoration:none}
+.source .icon{margin-top:3px}
+.source:hover{text-decoration:underline}
+.source .icon{width:14px;height:14px}
+
+.national-sync{margin:12px 2px 0;color:var(--muted);font-size:13px;line-height:1.55}
+.monitoring-note{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 32px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.monitoring-note h2{margin:0;font-size:17px;font-weight:700}
+.monitoring-note p{margin:0;max-width:68ch;color:var(--ink-2);font-size:14.5px}
+
+@media (max-width:1100px){.layout{grid-template-columns:248px minmax(0,1fr)}.content{padding:28px 24px 48px}.filters-body{padding:24px 18px}}
+@media (max-width:760px){
+  .layout{display:block;min-height:0}
+  .content{padding:24px 16px 40px}
+  .filters{border-right:0;border-bottom:1px solid var(--line)}
+  .filters>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}
+  .filters>summary::-webkit-details-marker{display:none}
+  .filters>summary .icon{transition:transform .2s var(--ease-out)}
+  .filters[open]>summary .icon{transform:rotate(180deg)}
+  .filters-body{position:static;padding:4px 16px 20px}
+  .filters-head h2{display:none}
+  .filters-head{justify-content:flex-end;margin-bottom:8px}
+  .filter-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .filter-form .field:first-child,.filter-form .check{grid-column:1/-1}
+  .page-head h1{font-size:30px}
+  .toolbar{margin-top:20px}
+  .contest-tabs{display:flex;width:100%;overflow-x:auto;scrollbar-width:none}
+  .contest-tabs::-webkit-scrollbar{display:none}
+  .contest-tabs button{flex:1 1 auto;padding:0 10px;font-size:13.5px}
+  .table-wrap{overflow:visible;border-top:1px solid var(--line-2)}
+  .records{min-width:0}
+  .records thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .records tbody,.records tr,.records td{display:block;width:100%}
+  .records tr{padding:18px 0 14px;border-bottom:1px solid var(--line-2)}
+  .records td{display:block;padding:7px 0;border-top:0}
+  .records td:first-child{display:block;padding-bottom:10px}
+  .records td:not(:first-child)::before{content:attr(data-label);display:block;margin-bottom:3px;color:var(--muted);font-size:13px;font-weight:600}
+  .records .empty-row td{display:block}
+  .records .empty-row td::before{content:none}
+  .requirements{max-width:none}
+  .window{width:100%;max-width:220px}
+  .monitoring-note{grid-template-columns:1fr}
+  .deadline-text{font-size:14.5px}
 }
-@media(max-width:420px){
- .tech-filters{grid-template-columns:1fr}
- .tech-filters .field:first-child,.tech-filters .search-button{grid-column:auto}
- .tech-row-data{grid-template-columns:1fr}
- .records td{grid-template-columns:1fr;gap:3px}
- .records td:before{margin-bottom:1px}
- .favorite-toggle{font-size:11px}
+@media (max-width:420px){
+  .content{padding-left:12px;padding-right:12px}
+  .filter-form{grid-template-columns:1fr}
 }
-</style><style>.contest-tabs{display:flex;flex-wrap:wrap;gap:0;margin:0 0 2px;border-bottom:1px solid var(--line-strong);overflow:visible}.contest-tabs button{flex:none;padding:13px 20px 12px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:transparent;color:var(--muted);font:700 13px "Manrope",sans-serif;cursor:pointer}.contest-tabs button:hover{color:var(--green-deep);background:var(--green-pale)}.contest-tabs button[aria-selected="true"]{color:var(--green-deep);border-bottom-color:var(--green);background:transparent}.contest-tabs button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}.demo-note{margin:14px 0 12px;padding:10px 12px;border-left:3px solid #b7a67c;background:#f6f2e8;color:#665c45;font-size:12px;line-height:1.5}@media(max-width:760px){.contest-tabs button{padding:12px 15px;font-size:12px}}</style><style>
-.national-sync{margin:11px 0 14px;padding:9px 11px;border-left:2px solid var(--green);background:#edf3ef;color:#52635a;font-size:11px;line-height:1.5}
-.match-label{display:inline-block;margin-top:6px;padding:2px 5px;border:1px solid #bdcec4;color:#315a47;font:600 10px/1.4 "IBM Plex Mono",monospace}
-</style></head>
+</style>
+</head>
 <body>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html" aria-label="Radar de concursos, início"><span class="logo" aria-hidden="true">R</span><span>RADAR / CONCURSOS</span></a><nav class="nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Concurso</a><a href="vagas.html">Vagas de tecnologia</a><a href="#acompanhamento">Acompanhamento</a></nav><div class="sync-state">CONCURSOS · INSCRIÇÕES E EDITAIS</div></div></header>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html" aria-label="Radar de concursos, início"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#16816a"/><path d="M8.5 20.5a12 12 0 0 1 12-12" stroke="#e2f2ec" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8.5 20.5a6.5 6.5 0 0 1 6.5-6.5" stroke="#e2f2ec" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65"/><circle cx="8.5" cy="20.5" r="2.2" fill="#fff"/></svg><span class="brand-name">Radar de concursos</span></a>
+<nav class="nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Concursos</a><a href="vagas.html">Vagas</a><a href="#acompanhamento">Como funciona</a></nav>
+<span class="topbar-note">Editais de todo o Brasil</span>
+</div></header>
 <div class="layout">
-<aside class="filter-rail" aria-label="Filtros dos editais"><p class="rail-kicker">Pesquisa</p><h2>Filtrar oportunidades</h2><form class="filter-form" onsubmit="return false">
-<label class="field">Palavra-chave<input id="q" type="search" placeholder="Órgão, cargo ou cidade" aria-label="Buscar órgão, cargo ou cidade"></label>
-<label class="field">Estado<select id="region"><option value="">Todos os estados</option><option value="ac">Acre</option><option value="al">Alagoas</option><option value="ap">Amapá</option><option value="am">Amazonas</option><option value="ba">Bahia</option><option value="ce">Ceará</option><option value="df">Distrito Federal</option><option value="es">Espírito Santo</option><option value="go">Goiás</option><option value="ma">Maranhão</option><option value="mt">Mato Grosso</option><option value="ms">Mato Grosso do Sul</option><option value="mg">Minas Gerais</option><option value="pa">Pará</option><option value="pb">Paraíba</option><option value="pr">Paraná</option><option value="pe">Pernambuco</option><option value="pi">Piauí</option><option value="rj">Rio de Janeiro</option><option value="rn">Rio Grande do Norte</option><option value="rs">Rio Grande do Sul</option><option value="ro">Rondônia</option><option value="rr">Roraima</option><option value="sc">Santa Catarina</option><option value="sp">São Paulo</option><option value="se">Sergipe</option><option value="to">Tocantins</option><option value="federal">Federal / vários estados</option></select></label>
+<details class="filters" id="filters-box" open>
+<summary>Filtros <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+<div class="filters-body">
+<div class="filters-head"><h2>Filtros</h2><button type="button" class="btn btn-quiet" id="clear-filters">Limpar</button></div>
+<form class="filter-form" id="filter-form" onsubmit="return false">
+<label class="field">Palavra-chave<input id="q" type="search" placeholder="Órgão, cargo ou cidade" autocomplete="off"></label>
+<label class="field">Estado<select id="region"><option value="">Todos os estados</option><option value="ac">Acre</option><option value="al">Alagoas</option><option value="ap">Amapá</option><option value="am">Amazonas</option><option value="ba">Bahia</option><option value="ce">Ceará</option><option value="df">Distrito Federal</option><option value="es">Espírito Santo</option><option value="go">Goiás</option><option value="ma">Maranhão</option><option value="mt">Mato Grosso</option><option value="ms">Mato Grosso do Sul</option><option value="mg">Minas Gerais</option><option value="pa">Pará</option><option value="pb">Paraíba</option><option value="pr">Paraná</option><option value="pe">Pernambuco</option><option value="pi">Piauí</option><option value="rj">Rio de Janeiro</option><option value="rn">Rio Grande do Norte</option><option value="rs">Rio Grande do Sul</option><option value="ro">Rondônia</option><option value="rr">Roraima</option><option value="sc">Santa Catarina</option><option value="sp">São Paulo</option><option value="se">Sergipe</option><option value="to">Tocantins</option><option value="federal">Federal ou vários estados</option></select></label>
 <label class="field">Situação<select id="status"><option value="">Todas</option><option value="aberto">Inscrições abertas</option><option value="previsto">Autorizado ou previsto</option><option value="encerrado">Inscrições encerradas</option></select></label>
 <label class="field">Formação<select id="fit"><option value="">Qualquer formação</option><option value="before">Possível antes de ADS*</option><option value="after">Exige formação concluída</option></select></label>
 <label class="field">Diploma concluído?<select id="completed"><option value="">Qualquer situação</option><option value="yes">Sim, em todos os cargos</option><option value="varies">Varia por cargo</option><option value="unknown">Ainda não confirmado</option></select></label>
-<label class="field">Área e conhecimentos<select id="expertise"><option value="">Todas as áreas</option><option value="direito">TI + legislação pública</option><option value="auditoria">Auditoria e controle</option><option value="desenvolvimento">Desenvolvimento de sistemas</option><option value="dados">Dados e BI</option><option value="suporte">Suporte e infraestrutura</option><option value="seguranca">Segurança da informação</option><option value="farmacia">Farmácia e vigilância sanitária</option></select></label>
-<label class="favorite-toggle"><input id="favorites-only" type="checkbox"> Mostrar apenas oportunidades salvas</label>
-</form><p class="rail-note">Confira no edital os cursos aceitos e a data exigida para comprovar a formação.</p></aside>
+<label class="field">Área e conhecimentos<select id="expertise"><option value="">Todas as áreas</option><option value="direito">TI e legislação pública</option><option value="auditoria">Auditoria e controle</option><option value="desenvolvimento">Desenvolvimento de sistemas</option><option value="dados">Dados e BI</option><option value="suporte">Suporte e infraestrutura</option><option value="seguranca">Segurança da informação</option><option value="farmacia">Farmácia e vigilância sanitária</option></select></label>
+<label class="check"><input id="favorites-only" type="checkbox"> Só os concursos salvos</label>
+</form>
+<p class="rail-note">Confira no edital os cursos aceitos e a data em que a formação precisa ser comprovada.</p>
+</div>
+</details>
 <main class="content">
-<section class="page-head"><div class="page-head-copy"><p class="eyebrow">Concursos públicos · Brasil</p><h1>Concursos públicos</h1><p class="lede">Explore editais por área e filtre por localidade, situação, formação, diploma e conhecimentos do cargo.</p></div><a class="primary-link" href="#results">Ver oportunidades</a></section><nav class="contest-tabs" role="tablist" aria-label="Área dos concursos"><button type="button" role="tab" data-category="tecnologia" aria-selected="true">Tecnologia</button><button type="button" role="tab" data-category="jornalismo" aria-selected="false" tabindex="-1">Jornalismo</button><button type="button" role="tab" data-category="farmacia" aria-selected="false" tabindex="-1">Farmácia</button><button type="button" role="tab" data-category="outros" aria-selected="false" tabindex="-1">Outros</button></nav>
-<aside class="national-sync" id="national-sync" role="status" aria-live="polite">Carregando a base nacional de concursos…</aside>
-<section class="metrics" aria-label="Resumo dos editais"><div class="metric"><strong id="metric-total">08</strong><span>concursos filtrados</span></div><div class="metric"><strong id="metric-open">05</strong><span>inscrições abertas</span></div><div class="metric"><strong id="metric-ufs">10 UFs</strong><span>UFs das oportunidades filtradas</span></div></section>
-<section class="deadline" id="nearest-deadline" aria-label="Prazo de inscrição mais próximo"><span class="deadline-label" id="deadline-label">Prazo de inscrição mais próximo</span><p id="deadline-copy">Confira os prazos dos editais abaixo.</p><a id="deadline-link" href="#results">Ver oportunidade</a></section>
-<p class="demo-note" id="demo-note" hidden>Os registros desta aba são exemplos para testar a interface; ainda não são editais verificados. Confira formação, datas e situação na publicação oficial.</p><section class="results" id="results"><div class="section-heading"><h2 id="listing-heading">Concursos de tecnologia</h2><span id="count" class="result-count">8 concursos</span></div><div class="table-wrap"><table class="records"><thead><tr><th>Situação</th><th>Órgão e cargo</th><th>Localidade</th><th>Prazo / prova</th><th>Remuneração</th><th>Formação</th><th>Atribuições e conhecimentos</th><th>Precisa estar formado?</th><th>Fonte</th></tr></thead><tbody id="records"></tbody></table></div></section>
-<section class="monitoring-note" id="acompanhamento"><p class="eyebrow">Acompanhamento</p><h2>Acompanhamento no próprio site</h2><p>O status dos concursos muda automaticamente conforme as datas de inscrição registradas. Para retificações, requisitos e datas atualizados pelo órgão, confira sempre o edital oficial. Vagas remotas são consultadas na fonte externa e atualizadas no site conforme a disponibilidade da API.</p><a href="#results">Voltar aos concursos ↑</a></section>
-<footer class="footer"><span>*ADS em andamento não substitui curso técnico ou diploma exigido. Confira os requisitos e as datas de comprovação no edital.</span><span>Os links para editais oficiais e para as vagas originais ficam junto a cada oportunidade.</span></footer>
-</main></div>
+<section class="page-head"><h1>Concursos públicos</h1><p class="lede">Prazo de inscrição, salário e formação exigida de cada edital, lado a lado.</p></section>
+<p class="summary" aria-live="polite"><strong id="metric-total">0</strong> concursos nesta aba, <strong id="metric-open">0</strong> com inscrições abertas, em <strong id="metric-ufs">0 UFs</strong>.</p>
+<div class="toolbar"><nav class="contest-tabs" role="tablist" aria-label="Área dos concursos"><button type="button" role="tab" data-category="tecnologia" aria-selected="true">Tecnologia</button><button type="button" role="tab" data-category="jornalismo" aria-selected="false" tabindex="-1">Jornalismo</button><button type="button" role="tab" data-category="farmacia" aria-selected="false" tabindex="-1">Farmácia</button><button type="button" role="tab" data-category="outros" aria-selected="false" tabindex="-1">Outros</button></nav></div>
+<section class="deadline" id="nearest-deadline" aria-label="Prazo de inscrição mais próximo"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 6v4.25l2.75 1.75"/></svg><div class="deadline-text"><span class="deadline-label" id="deadline-label">Prazo mais próximo</span><p id="deadline-copy">Confira os prazos dos editais abaixo.</p> <a id="deadline-link" href="#results">Ver edital</a></div></section>
+<p class="demo-note" id="demo-note" hidden>Os registros desta aba são exemplos para testar a interface e ainda não são editais verificados. Confira formação, datas e situação na publicação oficial.</p>
+<section class="results" id="results"><div class="section-heading"><h2 id="listing-heading">Concursos de tecnologia</h2><span id="count" class="result-count">0 concursos</span></div>
+<div class="table-wrap"><table class="records"><thead><tr><th class="col-main">Concurso</th><th>Local</th><th>Inscrições</th><th>Remuneração</th><th>Formação exigida</th><th>Atribuições</th><th>Edital</th></tr></thead><tbody id="records"></tbody></table></div>
+<p class="national-sync" id="national-sync" role="status" aria-live="polite">Carregando a base nacional de concursos.</p>
+</section>
+<section class="monitoring-note" id="acompanhamento"><h2>Como os dados são atualizados</h2><p>A situação de cada concurso muda sozinha conforme as datas de inscrição cadastradas. Retificações, requisitos e datas novas saem primeiro no edital oficial, então confira sempre a publicação do órgão antes de se inscrever.</p></section>
+<footer class="footer"><span>*ADS em andamento não substitui curso técnico ou diploma exigido. Confira os requisitos e as datas de comprovação no edital.</span><span>O link para o edital oficial fica na última coluna de cada concurso.</span></footer>
+</main>
+</div>
 <script>let jobs=[
 {category:"tecnologia",region:"mg",ufs:["MG"],fit:"after",status:"aberto",label:"Inscrições abertas",title:"Analista de Sistemas / Técnico em Informática",org:"CRF-MG",city:"Belo Horizonte · MG",date:"Até 21 dez 2026 · prova 21 fev 2027",salary:"R$ 4.372 a R$ 7.444",education:"Analista: graduação em TI, Computação, Sistemas de Informação ou área afim equivalente. Técnico: ensino médio + curso técnico em Informática. ADS não é citado literalmente; confirme equivalência com a banca.",areas:["TI","Suporte e infraestrutura","Segurança da informação"],duties:"O registro reúne dois cargos com atribuições diferentes. Técnico: suporte, manutenção de equipamentos, redes e sistemas operacionais; apoio a ambientes de desenvolvimento/teste/produção; registro de procedimentos e soluções. Analista: consulte a descrição específica de Analista de Sistemas no edital. As exigências de Direito não aparecem confirmadas no resumo cadastrado.",completed:"varies",completedLabel:"Varia por cargo",completedDetail:"Analista: graduação concluída. Técnico: curso técnico concluído.",source:"https://portal.crfmg.org.br/concurso",sourceLabel:"Edital oficial"},
 {category:"tecnologia",region:"mg",ufs:["MG"],fit:"after",status:"previsto",label:"Autorizado",title:"Concurso 2027 — cargos a confirmar",org:"TRT-MG",city:"Minas Gerais",date:"Previsão para 2027",salary:"A definir",education:"O tribunal ainda não confirmou vagas ou requisitos de TI. Concursos anteriores tiveram cargos da área.",areas:["A confirmar"],duties:"Ainda não há cargos confirmados. Atribuições, formação e conteúdos de TI ou Direito serão conhecidos quando o TRT-MG publicar o edital.",completed:"unknown",completedLabel:"A confirmar",completedDetail:"Cargos e requisitos ainda não foram definidos.",source:"https://portal.trt3.jus.br/internet/conheca-o-trt/comunicacao/noticias-institucionais/orgao-especial-autoriza-concurso-publico-do-trt-mg-para-2027",sourceLabel:"Fonte oficial"},
@@ -282,13 +184,36 @@ h1{color:#17263f}
 {category:"outros",region:"df",ufs:["DF"],fit:"after",status:"aberto",label:"Inscrições abertas",title:"Relações Públicas",org:"Conselho Federal de Educação Física (CONFEF)",city:"Brasília · DF",date:"Inscrições: 02 dez 2026–11 jan 2027 · prova: 07 mar 2027",startDate:"2026-12-02",deadlineDate:"2027-01-11",salary:"R$ 9.350,00 + benefícios",bank:"Instituto Quadrix",vacancies:"1 vaga + 49 de cadastro de reserva",sphere:"Federal",education:"Graduação em Relações Públicas, Comunicação, Jornalismo ou área correlata. Registro profissional quando aplicável.",areas:["Jornalismo","Relações públicas","Imprensa","Eventos e cerimonial"],duties:"Planejar comunicação institucional; produzir notas, releases, artigos e respostas; manter relacionamento com a imprensa; organizar coletivas, eventos e cerimônias; monitorar canais e reputação; apoiar porta-vozes e respostas a crises; elaborar relatórios e seguir orientações de acessibilidade e LGPD.",completed:"yes",completedLabel:"Sim, na contratação",completedDetail:"Diploma de nível superior exigido para admissão.",source:"https://quadrix.org.br/informacoes/3077",sourceLabel:"Edital oficial · Quadrix",acceptedEducationTags:["Relações Públicas","Comunicação","Jornalismo","Áreas correlatas"],editalText:"Requisito: graduação em Relações Públicas, Comunicação, Jornalismo ou áreas correlatas."},
 {category:"outros",region:"pr",ufs:["PR"],fit:"after",status:"aberto",label:"Inscrições abertas",title:"Analista de Conteúdo e Inteligência Artificial",org:"Conselho Regional de Odontologia do Paraná (CRO-PR)",city:"Curitiba · PR",date:"Inscrições: 30 nov–29 dez 2026 · prova: 28 fev 2027",startDate:"2026-11-30",deadlineDate:"2026-12-29",salary:"R$ 8.487,34 + benefícios",bank:"FGV",vacancies:"1 vaga imediata",sphere:"Federal · conselho regional",education:"Superior em Comunicação Social, Jornalismo, Publicidade e Propaganda, Letras, Marketing, Tecnologia da Informação ou áreas correlatas, com conhecimento em conteúdo digital e IA. ADS não é citado nominalmente; confirme a equivalência com a banca.",areas:["Jornalismo","Conteúdo digital","Inteligência artificial","Gestão da informação","Tecnologia da Informação"],duties:"Planejar, produzir e revisar conteúdo institucional; organizar bases de conhecimento; criar e aperfeiçoar prompts e fluxos de IA; validar conteúdos gerados por IA; apoiar automações, assistentes virtuais e chatbots; acompanhar indicadores; atuar com governança, segurança da informação, proteção de dados e acessibilidade.",completed:"yes",completedLabel:"Sim, na posse",completedDetail:"Ensino superior exigido para investidura no cargo.",source:"https://conhecimento.fgv.br/concursos/cropr",sourceLabel:"Edital retificado · FGV",acceptedEducationTags:["Comunicação Social","Jornalismo","Publicidade e Propaganda","Letras","Marketing","Tecnologia da Informação","Áreas correlatas"],editalText:"Superior em Comunicação Social, Jornalismo, Publicidade e Propaganda, Letras, Marketing, Tecnologia da Informação ou áreas correlatas. ADS não está expressamente citado no edital."}
 ];
-const categories={tecnologia:"Tecnologia",jornalismo:"Jornalismo",outros:"Outros",farmacia:"Farmácia"};const availableCategories=new Set(Object.keys(categories));let activeCategory=new URLSearchParams(location.search).get("categoria")||"tecnologia";if(!availableCategories.has(activeCategory))activeCategory="tecnologia";const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const categories={tecnologia:"Tecnologia",jornalismo:"Jornalismo",outros:"Outros",farmacia:"Farmácia"};
+const availableCategories=new Set(Object.keys(categories));
+let activeCategory=new URLSearchParams(location.search).get("categoria")||"tecnologia";
+if(!availableCategories.has(activeCategory))activeCategory="tecnologia";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Texto de exibição sem travessões nem pontos médios
+const clean=s=>String(s??"").replace(/\s+[—–-]\s+/g,", ").replace(/—/g,", ").replace(/–/g," a ").replace(/\s+·\s+/g,", ");
+const show=s=>esc(clean(s));
+const splitParts=s=>String(s||"").split(/\s+·\s+/).map(x=>x.trim().replace(/^Inscrições:\s*/i,"")).filter(Boolean);
+const ICON={
+ save:'<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 2.75h7.5v10.5L8 10.75l-3.75 2.5z"/></svg>',
+ calendar:'<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.75" y="3.5" width="10.5" height="9.75" rx="1.5"/><path d="M2.75 6.75h10.5M5.5 2v2.5M10.5 2v2.5"/></svg>',
+ external:'<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.75h3.75V6.5M13 3 7.5 8.5M11.25 9.5v3a.75.75 0 0 1-.75.75h-7a.75.75 0 0 1-.75-.75v-7a.75.75 0 0 1 .75-.75h3"/></svg>',
+ chevron:'<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'
+};
 const localDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-const fmtDate=(iso)=>iso?new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"short",year:"numeric"}).format(new Date(iso+"T12:00:00")):"";
+const fmtDate=iso=>iso?new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"numeric",month:"short"}).format(new Date(iso+"T12:00:00")).replace(".",""):"";
+const dayDiff=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
 function currentStatus(j){const today=localDate();if(j.deadlineDate&&today>j.deadlineDate)return "encerrado";if(j.startDate&&today<j.startDate)return "previsto";if(j.startDate&&j.deadlineDate&&today>=j.startDate&&today<=j.deadlineDate)return "aberto";return j.status}
-function statusText(j,status){if(status==="encerrado"&&j.status!=="encerrado")return "Inscrições encerradas";if(status==="previsto"&&j.startDate)return "Abre em "+fmtDate(j.startDate);if(status==="aberto"&&j.status==="previsto")return "Inscrições abertas";return j.label}
+function statusText(j,status){if(status==="encerrado")return "Encerrado";if(status==="previsto")return j.startDate?"Abre em "+fmtDate(j.startDate):"Previsto";if(status==="aberto"&&/reabert/i.test(j.label||""))return "Reaberto";return "Aberto"}
+function windowInfo(j){
+ if(!j.deadlineDate)return null;
+ const today=localDate();
+ if(today>j.deadlineDate)return{cls:"closed",pct:100,label:"Inscrições encerradas"};
+ if(j.startDate&&today<j.startDate){const wait=dayDiff(today,j.startDate);return{cls:"soon",pct:0,label:wait===1?"Abre amanhã":"Abre em "+wait+" dias"}}
+ const left=dayDiff(today,j.deadlineDate),total=j.startDate?Math.max(1,dayDiff(j.startDate,j.deadlineDate)):0;
+ const pct=total?Math.min(100,Math.max(4,100*(total-left)/total)):50;
+ return{cls:left<=3?"urgent":"open",pct,label:left===0?"Último dia":left===1?"Falta 1 dia":"Faltam "+left+" dias"};
+}
 const savedContests=new Set(JSON.parse(localStorage.getItem("radar-saved-contests")||"[]"));
-const savedTech=new Set(JSON.parse(localStorage.getItem("radar-saved-tech")||"[]"));
 async function loadNationalContests(){
  const note=document.querySelector("#national-sync");
  try{
@@ -296,24 +221,74 @@ async function loadNationalContests(){
   if(!response.ok)throw new Error("HTTP "+response.status);
   const data=await response.json();
   const merged=new Map();
-  const key=j=>String(j.org||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()+"|"+String(j.title||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-  const defaults={fit:"after",status:"aberto",label:"Inscrições abertas",completed:"unknown",completedLabel:"Consultar edital",completedDetail:"Confira no edital quando comprovar a formação exigida.",sourceLabel:"Edital / página oficial"};for(const job of data.records||[])merged.set(key(job),{...defaults,...job});
+  const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const key=j=>norm(j.org)+"|"+norm(j.title);
+  const defaults={fit:"after",status:"aberto",label:"Inscrições abertas",completed:"unknown",completedLabel:"Consultar edital",completedDetail:"Confira no edital quando comprovar a formação exigida.",sourceLabel:"Edital oficial"};
+  for(const job of data.records||[])merged.set(key(job),{...defaults,...job});
   for(const job of jobs){const id=key(job);merged.set(id,{...(merged.get(id)||{}),...job})}
   jobs=[...merged.values()];
   const updated=data.updatedAt?new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Sao_Paulo"}).format(new Date(data.updatedAt)):"data não informada";
-  note.textContent="Base nacional atualizada em "+updated+" · "+(data.records||[]).length+" cargos identificados em editais com inscrição aberta ou prevista. Fonte: Vagalix (CC BY 4.0). Confirme requisitos e prazos no edital oficial.";
+  note.innerHTML="Base nacional atualizada em "+esc(updated)+", com "+(data.records||[]).length+" cargos de editais com inscrição aberta ou prevista. Fonte: Vagalix (CC BY 4.0). Confirme requisitos e prazos no edital oficial.";
   render();
  }catch(error){
-  note.textContent="A base nacional não carregou agora. Os concursos já cadastrados continuam disponíveis; tente atualizar a página.";
+  note.textContent="A base nacional não carregou agora. Os concursos já cadastrados continuam disponíveis; atualize a página para tentar de novo.";
  }
 }
 function matchesExpertise(j,value){if(!value)return true;const text=(j.title+" "+j.education+" "+j.duties+" "+(j.areas||[]).join(" ")).toLowerCase();const tests={direito:/direito público|direito administrativo|legislação pública|lei 14\.133|lgpd|lei 9\.784/,auditoria:/auditoria|auditor|controle público/,desenvolvimento:/desenvolvimento|developer|programador|sistemas/,dados:/dados|data|bi|etl/,suporte:/suporte|infraestrutura|service desk|help desk/,seguranca:/segurança da informação|segurança de redes|security/,farmacia:/farmaceutic|farmácia|medicamento|assistência farmacêutica|vigilância sanitária/};return tests[value]?.test(text)||false}
 function contestKey(j){return j.org+"|"+j.title}
 function toggleSavedContest(key){savedContests.has(key)?savedContests.delete(key):savedContests.add(key);localStorage.setItem("radar-saved-contests",JSON.stringify([...savedContests]));render()}
-function exportDeadline(j){if(!j.deadlineDate)return;const day=j.deadlineDate.replaceAll("-","");const next=new Date(j.deadlineDate+"T12:00:00");next.setDate(next.getDate()+1);const end=next.toISOString().slice(0,10).replaceAll("-","");const escIcs=v=>String(v).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Radar Concursos//PT-BR","BEGIN:VEVENT","UID:"+btoa(unescape(encodeURIComponent(contestKey(j))))+"@radar-concursos","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),"DTSTART;VALUE=DATE:"+day,"DTEND;VALUE=DATE:"+end,"SUMMARY:"+escIcs("Prazo de inscrição: "+j.org+" — "+j.title),"DESCRIPTION:"+escIcs(j.source),"URL:"+j.source,"END:VEVENT","END:VCALENDAR"].join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));a.download="prazo-"+day+"-radar.ics";a.click();URL.revokeObjectURL(a.href)}
-function updateDeadline(rows){const today=localDate();const candidates=rows.filter(j=>j.deadlineDate&&currentStatus(j)!=="encerrado").sort((a,b)=>a.deadlineDate.localeCompare(b.deadlineDate));const box=document.querySelector("#nearest-deadline");if(!candidates.length){document.querySelector("#deadline-label").textContent="Prazos";document.querySelector("#deadline-copy").innerHTML="<strong>Nenhum prazo futuro nos concursos filtrados.</strong>";document.querySelector("#deadline-link").hidden=true;return}const j=candidates[0],status=currentStatus(j);document.querySelector("#deadline-label").textContent=status==="previsto"&&j.startDate&&j.startDate>today?"Inscrições abrem em "+fmtDate(j.startDate):"Prazo mais próximo · "+esc(j.org);document.querySelector("#deadline-copy").innerHTML="<strong>"+(status==="previsto"&&j.startDate&&j.startDate>today?"Prazo final previsto: ":"Inscrições até ")+fmtDate(j.deadlineDate)+".</strong> "+esc(j.title)+" · "+esc(j.city);const link=document.querySelector("#deadline-link");link.href=j.source;link.target="_blank";link.rel="noopener";link.textContent="Consultar edital";link.hidden=false}
-function render(){const q=document.querySelector("#q").value.trim().toLowerCase(),r=document.querySelector("#region").value,s=document.querySelector("#status").value,f=document.querySelector("#fit").value,c=document.querySelector("#completed").value,x=document.querySelector("#expertise").value,onlySaved=document.querySelector("#favorites-only").checked;const rows=jobs.filter(j=>{const st=currentStatus(j);return (j.category===activeCategory||(activeCategory==="farmacia"&&j.pharmacyEligible))&&(!r||j.region===r)&&(!s||st===s)&&(!f||(f==="before"?j.fit==="before":j.fit==="after"))&&(!c||j.completed===c)&&matchesExpertise(j,x)&&(!onlySaved||savedContests.has(contestKey(j)))&&(!q||(j.org+" "+j.title+" "+j.city+" "+j.education+" "+j.duties+" "+j.completedDetail+" "+(j.areas||[]).join(" ")).toLowerCase().includes(q))});document.querySelector("#count").textContent=rows.length+" "+(rows.length===1?"concurso":"concursos");document.querySelector("#listing-heading").textContent="Concursos de "+categories[activeCategory].toLowerCase();document.querySelector("#demo-note").hidden=!rows.some(j=>j.demo);document.querySelectorAll(".contest-tabs [role=tab]").forEach(tab=>{const selected=tab.dataset.category===activeCategory;tab.setAttribute("aria-selected",String(selected));tab.tabIndex=selected?0:-1});const openCount=rows.filter(j=>currentStatus(j)==="aberto").length,coverage=[...new Set(rows.flatMap(j=>j.ufs&&j.ufs.length?j.ufs:(j.region&&j.region!=="br"&&j.region!=="federal"?[j.region.toUpperCase()]:[])))].length;document.querySelector("#metric-total").textContent=String(rows.length).padStart(2,"0");document.querySelector("#metric-open").textContent=String(openCount).padStart(2,"0");document.querySelector("#metric-ufs").textContent=coverage+" "+(coverage===1?"UF":"UFs");updateDeadline(rows);document.querySelector("#records").innerHTML=rows.length?rows.map(j=>{const st=currentStatus(j),key=contestKey(j),saved=savedContests.has(key);return'<tr><td data-label="Situação"><span class="status '+st+'">'+esc(statusText(j,st))+'</span></td><td data-label="Órgão e cargo"><div class="record-title">'+esc(j.title)+'</div><div class="org">'+esc(j.org)+'</div><div class="record-meta">'+[j.bank&&"Banca: "+j.bank,j.vacancies&&"Vagas: "+j.vacancies,j.sphere].filter(Boolean).map(esc).join(" · ")+'</div><button type="button" class="save-job" data-contest-save="'+esc(key)+'">'+(saved?"★ Salva":"☆ Salvar")+'</button></td><td data-label="Localidade"><span class="cell-title">'+esc(j.city)+'</span></td><td data-label="Prazo / prova">'+esc(j.date)+(j.deadlineDate?'<button type="button" class="calendar-button" data-deadline="'+esc(key)+'">Salvar prazo</button>':"")+'</td><td data-label="Remuneração"><span class="cell-title">'+esc(j.salary)+'</span></td><td data-label="Formação"><div class="requirements">'+esc(j.education)+(j.matchLabel?'<br><span class="match-label">'+esc(j.matchLabel)+'</span>':"")+'</div></td><td data-label="Atribuições e conhecimentos"><div class="duty-tags">'+(j.areas||[]).map(a=>'<span>'+esc(a)+'</span>').join("")+'</div><details class="job-details"><summary>Ver atribuições</summary><p>'+esc(j.duties)+'</p></details></td><td data-label="Diploma concluído?"><span class="completion '+j.completed+'">'+esc(j.completedLabel)+'</span><div class="org">'+esc(j.completedDetail)+'</div></td><td data-label="Fonte"><a class="source" href="'+esc(j.source)+'" target="_blank" rel="noopener">'+esc(j.sourceLabel)+'</a></td></tr>'}).join(""):'<tr class="empty-row"><td colspan="9"><div class="empty">Nenhum edital corresponde a esses filtros.</div></td></tr>'}
-document.querySelectorAll(".contest-tabs [role=tab]").forEach(tab=>tab.addEventListener("click",()=>{activeCategory=tab.dataset.category;const url=new URL(location.href);if(activeCategory==="tecnologia")url.searchParams.delete("categoria");else url.searchParams.set("categoria",activeCategory);history.replaceState(null,"",url.pathname+url.search+url.hash);render()}));document.querySelector(".contest-tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const tabs=[...document.querySelectorAll(".contest-tabs [role=tab]")],current=tabs.indexOf(document.activeElement),next=(current+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;e.preventDefault();tabs[next].focus();tabs[next].click()});document.querySelector("#q").addEventListener("input",render);for(const id of ["region","status","fit","completed","expertise","favorites-only"])document.querySelector("#"+id).addEventListener("change",render);document.querySelector("#records").addEventListener("click",e=>{const save=e.target.closest("[data-contest-save]");if(save)toggleSavedContest(save.dataset.contestSave);const reminder=e.target.closest("[data-deadline]");if(reminder){const j=jobs.find(item=>contestKey(item)===reminder.dataset.deadline);if(j)exportDeadline(j)}});render();loadNationalContests();
+function exportDeadline(j){if(!j.deadlineDate)return;const day=j.deadlineDate.replaceAll("-","");const next=new Date(j.deadlineDate+"T12:00:00");next.setDate(next.getDate()+1);const end=next.toISOString().slice(0,10).replaceAll("-","");const escIcs=v=>String(v).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Radar Concursos//PT-BR","BEGIN:VEVENT","UID:"+btoa(unescape(encodeURIComponent(contestKey(j))))+"@radar-concursos","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),"DTSTART;VALUE=DATE:"+day,"DTEND;VALUE=DATE:"+end,"SUMMARY:"+escIcs("Prazo de inscrição: "+j.org+", "+clean(j.title)),"DESCRIPTION:"+escIcs(j.source),"URL:"+j.source,"END:VEVENT","END:VCALENDAR"].join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));a.download="prazo-"+day+"-radar.ics";a.click();URL.revokeObjectURL(a.href)}
+function updateDeadline(rows){
+ const today=localDate(),box=document.querySelector("#nearest-deadline"),link=document.querySelector("#deadline-link");
+ const candidates=rows.filter(j=>j.deadlineDate&&currentStatus(j)!=="encerrado").sort((a,b)=>a.deadlineDate.localeCompare(b.deadlineDate));
+ if(!candidates.length){box.hidden=true;return}
+ box.hidden=false;
+ const j=candidates[0],notOpenYet=currentStatus(j)==="previsto"&&j.startDate&&j.startDate>today,info=windowInfo(j);
+ document.querySelector("#deadline-label").textContent=notOpenYet?"Próxima abertura. ":"Prazo mais próximo"+(info?", "+info.label.toLowerCase():"")+". ";
+ document.querySelector("#deadline-copy").innerHTML="<strong>"+show(j.org)+"</strong>: "+show(j.title)+(notOpenYet?", abre em "+fmtDate(j.startDate):", inscrições até "+fmtDate(j.deadlineDate));
+ link.href=j.source;link.target="_blank";link.rel="noopener";link.innerHTML="Ver edital"+ICON.external;
+}
+function rowHtml(j){
+ const st=currentStatus(j),key=contestKey(j),saved=savedContests.has(key),info=windowInfo(j);
+ const meta=[j.bank&&"Banca "+j.bank,j.vacancies&&(/^\d+$/.test(String(j.vacancies))?j.vacancies+(j.vacancies==="1"?" vaga":" vagas"):j.vacancies),j.sphere&&String(j.sphere).charAt(0).toUpperCase()+String(j.sphere).slice(1)].filter(Boolean);
+ const dates=splitParts(j.date).map(p=>'<span>'+show(p)+'</span>').join("");
+ const win=info?'<div class="window '+info.cls+'"><div class="window-track" aria-hidden="true"><div class="window-fill" style="width:'+info.pct.toFixed(0)+'%"></div></div><div class="window-label">'+info.label+'</div></div>':"";
+ return '<tr>'
+  +'<td data-label="Concurso"><span class="chip '+st+'">'+esc(statusText(j,st))+'</span><div class="record-title">'+show(j.title)+'</div><div class="org">'+show(j.org)+'</div>'
+  +(meta.length?'<ul class="record-meta">'+meta.map(m=>'<li>'+show(m)+'</li>').join("")+'</ul>':"")
+  +'<button type="button" class="save-job" data-contest-save="'+esc(key)+'" aria-pressed="'+saved+'">'+ICON.save+(saved?"Salvo":"Salvar")+'</button></td>'
+  +'<td data-label="Local"><span class="city">'+show(j.city)+'</span></td>'
+  +'<td data-label="Inscrições"><div class="date-lines">'+dates+'</div>'+win+(j.deadlineDate&&st!=="encerrado"?'<button type="button" class="calendar-button" data-deadline="'+esc(key)+'">'+ICON.calendar+'Lembrar prazo</button>':"")+'</td>'
+  +'<td data-label="Remuneração"><span class="salary">'+show(j.salary)+'</span></td>'
+  +'<td data-label="Formação"><p class="requirements">'+show(j.education)+'</p>'+(j.matchLabel?'<span class="chip aberto match-label">'+show(j.matchLabel)+'</span>':"")+'<span class="completion '+esc(j.completed)+'">Diploma: '+show(j.completedLabel)+'</span><div class="org">'+show(j.completedDetail)+'</div></td>'
+  +'<td data-label="Atribuições" class="duty-cell"><div class="tags">'+(j.areas||[]).map(a=>'<span>'+show(a)+'</span>').join("")+'</div><details class="more"><summary>Ver atribuições'+ICON.chevron+'</summary><p>'+show(j.duties)+'</p></details></td>'
+  +'<td data-label="Edital"><a class="source" href="'+esc(j.source)+'" target="_blank" rel="noopener">'+show(j.sourceLabel||"Edital oficial")+ICON.external+'</a></td>'
+  +'</tr>';
+}
+function render(){
+ const q=document.querySelector("#q").value.trim().toLowerCase(),r=document.querySelector("#region").value,s=document.querySelector("#status").value,f=document.querySelector("#fit").value,c=document.querySelector("#completed").value,x=document.querySelector("#expertise").value,onlySaved=document.querySelector("#favorites-only").checked;
+ const rows=jobs.filter(j=>{const st=currentStatus(j);return (j.category===activeCategory||(activeCategory==="farmacia"&&j.pharmacyEligible))&&(!r||j.region===r)&&(!s||st===s)&&(!f||(f==="before"?j.fit==="before":j.fit==="after"))&&(!c||j.completed===c)&&matchesExpertise(j,x)&&(!onlySaved||savedContests.has(contestKey(j)))&&(!q||(j.org+" "+j.title+" "+j.city+" "+j.education+" "+j.duties+" "+j.completedDetail+" "+(j.areas||[]).join(" ")).toLowerCase().includes(q))});
+ const order={aberto:0,previsto:1,encerrado:2};
+ rows.sort((a,b)=>(order[currentStatus(a)]??3)-(order[currentStatus(b)]??3)||String(a.deadlineDate||"9").localeCompare(String(b.deadlineDate||"9")));
+ document.querySelector("#count").textContent=rows.length+" "+(rows.length===1?"concurso":"concursos");
+ document.querySelector("#listing-heading").textContent="Concursos de "+categories[activeCategory].toLowerCase();
+ document.querySelector("#demo-note").hidden=!rows.some(j=>j.demo);
+ document.querySelectorAll(".contest-tabs [role=tab]").forEach(tab=>{const selected=tab.dataset.category===activeCategory;tab.setAttribute("aria-selected",String(selected));tab.tabIndex=selected?0:-1});
+ const openCount=rows.filter(j=>currentStatus(j)==="aberto").length,coverage=[...new Set(rows.flatMap(j=>j.ufs&&j.ufs.length?j.ufs:(j.region&&j.region!=="br"&&j.region!=="federal"?[j.region.toUpperCase()]:[])))].length;
+ document.querySelector("#metric-total").textContent=rows.length;
+ document.querySelector("#metric-open").textContent=openCount;
+ document.querySelector("#metric-ufs").textContent=coverage+" "+(coverage===1?"UF":"UFs");
+ updateDeadline(rows);
+ document.querySelector("#records").innerHTML=rows.length?rows.map(rowHtml).join(""):'<tr class="empty-row"><td colspan="7"><div class="empty">Nenhum edital corresponde a esses filtros. Tente outro estado ou limpe os filtros.</div></td></tr>';
+}
+document.querySelectorAll(".contest-tabs [role=tab]").forEach(tab=>tab.addEventListener("click",()=>{activeCategory=tab.dataset.category;const url=new URL(location.href);if(activeCategory==="tecnologia")url.searchParams.delete("categoria");else url.searchParams.set("categoria",activeCategory);history.replaceState(null,"",url.pathname+url.search+url.hash);render()}));
+document.querySelector(".contest-tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const tabs=[...document.querySelectorAll(".contest-tabs [role=tab]")],current=tabs.indexOf(document.activeElement),next=(current+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;e.preventDefault();tabs[next].focus();tabs[next].click()});
+document.querySelector("#q").addEventListener("input",render);
+for(const id of ["region","status","fit","completed","expertise","favorites-only"])document.querySelector("#"+id).addEventListener("change",render);
+document.querySelector("#clear-filters").addEventListener("click",()=>{document.querySelector("#filter-form").reset();render()});
+document.querySelector("#records").addEventListener("click",e=>{const save=e.target.closest("[data-contest-save]");if(save)toggleSavedContest(save.dataset.contestSave);const reminder=e.target.closest("[data-deadline]");if(reminder){const j=jobs.find(item=>contestKey(item)===reminder.dataset.deadline);if(j)exportDeadline(j)}});
+if(matchMedia("(max-width:760px)").matches)document.querySelector("#filters-box").open=false;
+render();loadNationalContests();
 </script>
 </body>
 </html>

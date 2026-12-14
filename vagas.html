@@ -1,46 +1,94 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vagas no Brasil | Radar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
-:root{--paper:#f4f7f5;--white:#fff;--ink:#1c2b33;--muted:#63727a;--line:#d9e2df;--line-strong:#b9c8c2;--green:#16745f;--green-deep:#105847}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Manrope",sans-serif}a{color:inherit}
-.topbar{height:62px;background:#17313b;color:white;display:flex;align-items:center}.topbar-inner{width:min(1120px,calc(100% - 48px));margin:auto;display:flex;align-items:center;gap:28px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}.logo{width:30px;height:30px;display:grid;place-items:center;background:#19765f;border:1px solid #4fa58c;font:600 13px "IBM Plex Mono",monospace}
-.nav{display:flex;align-items:center;gap:22px;font-size:13px;color:#c7d1e3}.nav a{text-decoration:none;white-space:nowrap}.nav a:hover,.nav a[aria-current=page]{color:#fff}.nav a[aria-current=page]{border-bottom:2px solid #54c6a2;padding:19px 0}
-.sync-state{margin-left:auto;color:#d7e0ef;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
-main{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:44px 0 56px}.eyebrow{margin:0 0 8px;color:var(--muted);font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-h1{margin:0;color:#1c2b33;font-size:clamp(36px,5vw,54px);letter-spacing:-.06em;line-height:1.04}.lede{max-width:680px;margin:13px 0 28px;color:var(--muted);font-size:15px}
-.tech-section{margin:0;border-top:2px solid var(--green-deep);padding-top:22px}.tech-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:17px}
-.tech-heading .eyebrow{margin-bottom:6px}.tech-heading h2{font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.04em;margin:0;color:var(--ink)}
-.tech-intro{margin:8px 0 0;color:var(--muted);font-size:13px;max-width:680px}.field{display:grid;gap:6px;color:#33464b;font-size:12px;font-weight:700}
-.field input,.field select{width:100%;height:42px;border:1px solid var(--line-strong);border-radius:0;background:#fff;color:var(--ink);font:14px "Manrope",sans-serif;padding:0 11px}
-.tech-filters{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(135px,.75fr) minmax(130px,.7fr) minmax(140px,.8fr) auto;gap:12px;align-items:end;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.search-button,.refresh-button,.load-more,.save-job{border:1px solid var(--line-strong);border-radius:0;background:#fff;color:var(--green-deep);font:700 11px "Manrope",sans-serif;padding:9px 12px;cursor:pointer}
-.search-button{background:var(--green);border-color:var(--green);color:white;min-height:42px;font-size:12px}.tech-favorite-toggle{grid-column:1/-1}
-.favorite-toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:600}.favorite-toggle input{accent-color:var(--green);width:15px;height:15px}
-.tech-results-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:14px 0 8px}.result-count{color:var(--muted);font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase}.tech-updated{font:500 11px "IBM Plex Mono",monospace;color:var(--muted)}
-.tech-row{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(160px,.9fr);gap:9px 22px;padding:17px 0;border-top:1px solid var(--line)}.tech-row:first-child{border-top:1px solid var(--line-strong)}
-.tech-title{font-weight:800;color:var(--ink);font-size:16px;line-height:1.3;overflow-wrap:anywhere}.tech-company{color:var(--muted);font-size:13px;margin-top:3px}
-.tech-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.tech-tags span{border:1px solid var(--line);padding:2px 6px;color:var(--muted);font:500 10px "IBM Plex Mono",monospace}
-.tech-row-data{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 12px;align-content:start;color:var(--muted);font-size:11px;min-width:0}.tech-row-data>span,.tech-location{min-width:0;overflow-wrap:anywhere}.tech-location details{margin-top:3px}.tech-location summary{display:inline-block;color:var(--green-deep);font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.tech-location p{margin:4px 0 0;max-height:150px;overflow:auto;overflow-wrap:anywhere}.tech-excerpt{grid-column:1/-1;margin:0;color:#536269;font-size:12px;line-height:1.55;max-width:900px}.tech-description{grid-column:1/-1;font-size:12px;color:#536269;line-height:1.55}.tech-description summary{display:inline-block;color:var(--green-deep);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.tech-description[open] summary{margin-bottom:6px}.tech-description p{margin:0;max-width:900px;overflow-wrap:anywhere}.tech-excerpt[hidden]{display:none}.tech-description[hidden]{display:none}
-.tech-row-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.apply-link{color:var(--green-deep);font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.provider-link{margin-left:auto;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px}.no-apply{color:var(--muted);font-size:11px}.source-note{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px;line-height:1.5}.source-note a{color:var(--green-deep);font-weight:700}
-.load-more{margin-top:14px}.loading-line,.error-line{padding:16px 0;color:var(--muted);font-size:13px}.error-line{color:#9d3f31}.tech-section .empty{padding:18px 0;text-align:left;color:var(--muted)}
-.save-job{padding:4px 7px;font-size:10px}.footer{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
-@media(max-width:760px){.topbar-inner,main{width:calc(100% - 32px)}.nav{gap:12px;font-size:12px}.sync-state{font-size:0}.sync-state:before{content:"";display:block;width:8px;height:8px;background:#62d7a1}.tech-heading{align-items:flex-start;flex-direction:column}.tech-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.tech-filters .field:first-child,.tech-filters .search-button{grid-column:1/-1}.tech-row{grid-template-columns:1fr}.tech-row-data{grid-template-columns:1fr 1fr}.tech-excerpt,.tech-row-actions{grid-column:1}.tech-results-head{align-items:flex-start;flex-direction:column}.provider-link{margin-left:0}}
-@media(max-width:440px){.topbar-inner,main{width:calc(100% - 24px)}.brand{font-size:11px}.nav{gap:9px;font-size:11px}.tech-filters{grid-template-columns:1fr}.tech-filters .field:first-child,.tech-filters .search-button{grid-column:auto}.tech-row-data{grid-template-columns:1fr}}
-</style></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="logo">R</span><span>RADAR / CONCURSOS</span></a><nav class="nav" aria-label="Navegação principal"><a href="index.html">Concurso</a><a href="vagas.html" aria-current="page">Vagas</a><a href="index.html#acompanhamento">Acompanhamento</a></nav><div class="sync-state">VAGAS REMOTAS · BRASIL</div></div></header><main><p class="eyebrow">Mercado de trabalho · Brasil</p><h1>Vagas</h1><p class="lede">Busque oportunidades no Brasil por área, cargo ou empresa. A busca começa priorizando tecnologia e se ajusta ao assunto que você pesquisar.</p><section class="tech-section" id="vagas-tech" aria-labelledby="tech-title">
-<div class="tech-heading"><div><p class="eyebrow">Oportunidades publicadas</p><h2 id="tech-title">Oportunidades profissionais</h2><p class="tech-intro">Vagas relacionadas ao tema pesquisado, com link para candidatura, nível e remuneração quando informados.</p></div><button type="button" class="refresh-button" id="refresh-tech">↻ Atualizar vagas</button></div>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vagas remotas | Radar de concursos</title>
+<meta name="theme-color" content="#0f262e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+main{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:36px 0 56px}
+.page-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.tech-filters{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(130px,.8fr)) auto;gap:14px;align-items:end;margin-top:28px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.tech-favorite-toggle{grid-column:1/-1}
+.tech-results-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin:28px 0 12px}
+.result-count{color:var(--ink);font-size:17px;font-weight:700}
+.tech-updated{color:var(--muted);font-size:13.5px}
+.tech-results{border-top:1px solid var(--line-2)}
+.tech-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.tech-row:first-child{border-top:0}
+.tech-row:hover .tech-title{color:var(--teal-800)}
+.tech-title{color:var(--ink);font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.tech-company{margin-top:2px;color:var(--muted);font-size:14px}
+.tech-row-main .tags{margin-top:10px}
+.tech-row-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;align-content:start;margin:0}
+.tech-row-data div{min-width:0}
+.tech-row-data dt{color:var(--muted);font-size:12.5px;font-weight:600}
+.tech-row-data dd{margin:1px 0 0;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.tech-location .more summary{font-size:13px}
+.tech-location .more p{max-height:150px;overflow:auto;font-size:13px}
+.tech-excerpt{grid-column:1/-1;margin:0;max-width:80ch;color:var(--ink-2);font-size:14px;line-height:1.6}
+.tech-excerpt[hidden],.tech-description[hidden]{display:none}
+.tech-description{grid-column:1/-1;max-width:80ch}
+.tech-description p{overflow-wrap:anywhere}
+.tech-row-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.tech-row-actions .save-job{margin-top:0}
+.apply-link{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:var(--r-sm);background:var(--teal-700);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;transition:background-color .15s}
+.apply-link:hover{background:var(--teal-800)}
+.apply-link .icon{width:14px;height:14px}
+.provider-link{margin-left:auto;color:var(--muted);font-size:13px}
+.no-apply{color:var(--muted);font-size:13.5px}
+.load-more{margin-top:16px}
+.source-note{margin:16px 2px 0;color:var(--muted);font-size:13px;line-height:1.55}
+.source-note a{color:var(--teal-700);font-weight:600}
+.error-line .btn{margin-left:8px}
+@media (max-width:900px){
+  .tech-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tech-filters .field:first-child,.tech-filters .search-button{grid-column:1/-1}
+}
+@media (max-width:760px){
+  main{width:calc(100% - 32px);padding-top:24px}
+  .page-top{align-items:flex-start;flex-direction:column;gap:14px}
+  .tech-row{grid-template-columns:1fr;padding:20px 0}
+  .provider-link{margin-left:0}
+}
+@media (max-width:440px){
+  main{width:calc(100% - 24px)}
+  .tech-filters{grid-template-columns:1fr;padding:0 0 20px}
+  .tech-filters .field:first-child,.tech-filters .search-button{grid-column:auto}
+  .tech-row-data{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html" aria-label="Radar de concursos, início"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#16816a"/><path d="M8.5 20.5a12 12 0 0 1 12-12" stroke="#e2f2ec" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8.5 20.5a6.5 6.5 0 0 1 6.5-6.5" stroke="#e2f2ec" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65"/><circle cx="8.5" cy="20.5" r="2.2" fill="#fff"/></svg><span class="brand-name">Radar de concursos</span></a>
+<nav class="nav" aria-label="Navegação principal"><a href="index.html">Concursos</a><a href="vagas.html" aria-current="page">Vagas</a><a href="index.html#acompanhamento">Como funciona</a></nav>
+<span class="topbar-note">Vagas remotas que aceitam Brasil</span>
+</div></header>
+<main>
+<section class="page-top" id="vagas-tech" aria-labelledby="tech-title">
+<div class="page-head"><h1 id="tech-title">Vagas remotas</h1><p class="lede">Busque por cargo, área ou empresa. A busca começa por tecnologia e se ajusta ao que você pesquisar.</p></div>
+<button type="button" class="btn" id="refresh-tech"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.25 8A5.25 5.25 0 1 1 11.7 4.3M13.25 2.75V5.5H10.5"/></svg>Atualizar</button>
+</section>
 <form id="tech-filter-form" class="tech-filters">
-<label class="field">Cargo, área ou empresa<input id="tech-query" type="search" placeholder="Ex.: Tecnologia, administração, RH, logística"></label>
+<label class="field">Cargo, área ou empresa<input id="tech-query" type="search" placeholder="Ex.: dados, suporte, RH, logística" autocomplete="off"></label>
 <label class="field">Fonte<select id="tech-source"><option value="all">Todas as fontes</option><option value="himalayas">Himalayas</option><option value="remotive">Remotive</option></select></label>
-<label class="field">Experiência<select id="tech-seniority"><option value="">Todos os níveis</option><option value="Entry-level">Entrada / júnior</option><option value="Mid-level">Pleno</option><option value="Senior">Sênior</option></select></label>
+<label class="field">Experiência<select id="tech-seniority"><option value="">Todos os níveis</option><option value="Entry-level">Entrada ou júnior</option><option value="Mid-level">Pleno</option><option value="Senior">Sênior</option></select></label>
 <label class="field">Contrato<select id="tech-contract"><option value="">Todos os contratos</option><option value="Full Time">Tempo integral</option><option value="Part Time">Meio período</option><option value="Contractor">Contrato</option><option value="Intern">Estágio</option></select></label>
-<button class="search-button" type="submit">Buscar vagas</button>
-<label class="favorite-toggle tech-favorite-toggle"><input id="tech-favorites-only" type="checkbox"> Mostrar apenas vagas salvas</label>
+<button class="btn btn-primary search-button" type="submit">Buscar vagas</button>
+<label class="check tech-favorite-toggle"><input id="tech-favorites-only" type="checkbox"> Só as vagas salvas</label>
 </form>
-<div class="tech-results-head"><span id="tech-count" class="result-count" aria-live="polite">Carregando vagas…</span><span id="tech-updated" class="tech-updated"></span></div>
-<div id="tech-results" class="tech-results" aria-live="polite"><p class="loading-line">Consultando vagas remotas disponíveis no Brasil…</p></div>
-<button type="button" class="load-more" id="tech-more" hidden>Carregar mais vagas</button>
-<p class="source-note">Fontes: <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a> e <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>. A Remotive informa que seus anúncios podem ter atraso de até 24 horas. Confira disponibilidade e requisitos na página original antes de se candidatar.</p>
-</section><footer class="footer">Os anúncios e os links de candidatura pertencem às empresas e à plataforma de origem. Confira disponibilidade, modalidade e requisitos antes de se candidatar.</footer></main><script>
+<div class="tech-results-head"><span id="tech-count" class="result-count" aria-live="polite">Carregando vagas</span><span id="tech-updated" class="tech-updated"></span></div>
+<div id="tech-results" class="tech-results" aria-live="polite"><p class="loading-line">Consultando vagas remotas disponíveis no Brasil.</p></div>
+<button type="button" class="btn load-more" id="tech-more" hidden>Carregar mais vagas</button>
+<p class="source-note">Fontes: <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a> e <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>. A Remotive informa que os anúncios podem ter atraso de até 24 horas. Confira disponibilidade e requisitos na página original antes de se candidatar.</p>
+<footer class="footer"><span>Os anúncios e os links de candidatura pertencem às empresas e à plataforma de origem.</span><span>Confira disponibilidade, modalidade e requisitos antes de se candidatar.</span></footer>
+</main>
+<script>
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const savedTech=new Set(JSON.parse(localStorage.getItem("radar-saved-tech")||"[]"));
 let techJobs=[],techPage=1,techHasMore=true;
@@ -48,20 +96,21 @@ const techResults=document.querySelector("#tech-results"),techCount=document.que
 function techKey(j){return j.guid}
 function safeApplyLink(j){try{const u=new URL(j.applicationLink);return u.protocol==="https:"?u.href:""}catch{return""}}
 function safeSourceLink(j){try{const u=new URL(j.sourceUrl||j.applicationLink);return u.protocol==="https:"?u.href:""}catch{return""}}
-function techSalary(j){if(!j.minSalary&&!j.maxSalary)return j.salaryText||"Salário não informado";try{const currency=j.currency||"USD",formatter=new Intl.NumberFormat("pt-BR",{style:"currency",currency,maximumFractionDigits:0});if(j.minSalary&&j.maxSalary)return formatter.format(j.minSalary)+"–"+formatter.format(j.maxSalary)+(j.salaryPeriod==="annual"?"/ano":j.salaryPeriod==="monthly"?"/mês":"");if(j.minSalary||j.maxSalary)return"Desde "+formatter.format(j.minSalary||j.maxSalary)}catch{}return j.salaryText||"Salário informado na vaga"}
-function techDate(j){if(!j.pubDate)return"";const value=Number(j.pubDate);return"Publicada em "+new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"short",year:"numeric"}).format(new Date(value<1e12?value*1000:value))}
-function techLocation(j){if(j.sourceKey==="Remotive")return"Remota · "+(j.location||"localidade não informada");const restrictions=Array.isArray(j.locationRestrictions)?j.locationRestrictions:[];return restrictions.length?"Remota · "+restrictions.map(x=>x==="BR"?"Brasil":x).join(", "):"Remota · aceita Brasil"}
-function techLocationSummary(j){const full=techLocation(j);if(full.length<=72)return full;const text=full.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();if(text.includes("brazil")||text.includes("brasil"))return"Remota · Brasil e outros países";return"Remota · vários países"}
-function techType(j){return[j.seniority,j.employmentType].filter(Boolean).join(" · ")||"Nível/contrato não informado"}
+function techSalary(j){if(!j.minSalary&&!j.maxSalary)return j.salaryText||"Salário não informado";try{const currency=j.currency||"USD",formatter=new Intl.NumberFormat("pt-BR",{style:"currency",currency,maximumFractionDigits:0});if(j.minSalary&&j.maxSalary)return formatter.format(j.minSalary)+" a "+formatter.format(j.maxSalary)+(j.salaryPeriod==="annual"?"/ano":j.salaryPeriod==="monthly"?"/mês":"");if(j.minSalary||j.maxSalary)return"Desde "+formatter.format(j.minSalary||j.maxSalary)}catch{}return j.salaryText||"Salário informado na vaga"}
+function techDate(j){if(!j.pubDate)return"";const value=Number(j.pubDate);return new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"short",year:"numeric"}).format(new Date(value<1e12?value*1000:value))}
+function techLocation(j){if(j.sourceKey==="Remotive")return"Remota, "+(j.location||"localidade não informada");const restrictions=Array.isArray(j.locationRestrictions)?j.locationRestrictions:[];return restrictions.length?"Remota em "+restrictions.map(x=>x==="BR"?"Brasil":x).join(", "):"Remota, aceita Brasil"}
+function techLocationSummary(j){const full=techLocation(j);if(full.length<=72)return full;const text=full.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();if(text.includes("brazil")||text.includes("brasil"))return"Remota, Brasil e outros países";return"Remota, vários países"}
+function techType(j){return[j.seniority,j.employmentType].filter(Boolean).join(", ")||"Não informado"}
 function techExcerpt(j){return String(j.excerpt||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," ").trim()}
-function savedTechButton(j){const saved=savedTech.has(techKey(j));return'<button type="button" class="save-job" data-tech-save="'+esc(techKey(j))+'">'+(saved?"★ Salva":"☆ Salvar")+'</button>'}
+function savedTechButton(j){const saved=savedTech.has(techKey(j));return'<button type="button" class="save-job" data-tech-save="'+esc(techKey(j))+'" aria-pressed="'+saved+'"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 2.75h7.5v10.5L8 10.75l-3.75 2.5z"/></svg>'+(saved?"Salva":"Salvar")+'</button>'}
 function normalizedTechText(value){return(Array.isArray(value)?value.join(" "):String(value||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 function techSeniority(job){const title=normalizedTechText(job.title),tag=normalizedTechText(Array.isArray(job.seniority)?job.seniority.join(" "):job.seniority||"");if(/senior|\bsr\b|lead|principal|staff/.test(title))return "Senior";if(/mid-level|mid level|\bmid\b|pleno/.test(title))return "Mid-level";if(/entry-level|entry level|junior|\bjr\b|intern|estagio|trainee/.test(title))return "Entry-level";if(/senior|\bsr\b|lead|principal|staff/.test(tag))return "Senior";if(/mid-level|mid level|\bmid\b|pleno/.test(tag))return "Mid-level";if(/entry-level|entry level|junior|\bjr\b|intern|estagio|trainee/.test(tag))return "Entry-level";return ""}
 function techContract(job){const text=normalizedTechText(Array.isArray(job.employmentType)?job.employmentType.join(" "):job.employmentType||"").replace(/[_-]+/g," ");if(/full.?time/.test(text))return "Full Time";if(/part.?time/.test(text))return "Part Time";if(/contract|freelanc|independent/.test(text))return "Contractor";if(/temporary|temp/.test(text))return "Temporary";if(/intern|estagio/.test(text))return "Intern";return job.employmentType||""}
 function filteredTech(){const term=normalizedTechText(document.querySelector("#tech-query").value),seniority=document.querySelector("#tech-seniority").value,contract=document.querySelector("#tech-contract").value,onlySaved=document.querySelector("#tech-favorites-only").checked;return techJobs.filter(j=>{const content=normalizedTechText(j.title+" "+j.companyName+" "+(j.excerpt||"")+" "+(j.categories||[]).join(" ")),terms=term.split(/[,;\\n]+/).map(x=>normalizedTechText(x)).filter(Boolean);return(!terms.length||terms.some(token=>content.includes(token)))&&(!seniority||techSeniority(j)===seniority)&&(!contract||techContract(j)===contract)&&(!onlySaved||savedTech.has(techKey(j)))})}
-function renderTech(){const rows=filteredTech();techCount.textContent=rows.length+" "+(rows.length===1?"vaga encontrada":"vagas encontradas");techResults.innerHTML=rows.length?rows.map(j=>{const application=safeApplyLink(j),source=safeSourceLink(j),description=techExcerpt(j),short=description.length>260?description.slice(0,260).replace(/\s+\S*$/,"")+"…":description,hasMore=description.length>260,sourceName=j.sourceKey||"Fonte";const sourceLink=source?'<a class="provider-link" href="'+esc(source)+'" target="_blank" rel="noopener">Fonte: '+esc(sourceName)+'</a>':'<span class="provider-link">Fonte: '+esc(sourceName)+'</span>';return'<article class="tech-row"><div class="tech-row-main"><div class="tech-title">'+esc(j.title)+'</div><div class="tech-company">'+esc(j.companyName||"Empresa não informada")+'</div><div class="tech-tags">'+(j.categories||[]).filter(Boolean).slice(0,3).map(x=>'<span>'+esc(x)+'</span>').join("")+'</div></div><div class="tech-row-data"><div class="tech-location"><span>'+esc(techLocationSummary(j))+'</span>'+(techLocation(j).length>72?'<details><summary>Ver localidades</summary><p>'+esc(techLocation(j))+'</p></details>':"")+'</div><span>'+esc(techType(j))+'</span><span>'+esc(techSalary(j))+'</span><span>'+esc(techDate(j))+'</span></div><p class="tech-excerpt"'+(hasMore?'':' hidden')+'>'+esc(short)+'</p>'+(hasMore?'<details class="tech-description"><summary>Ver mais</summary><p>'+esc(description)+'</p></details>':'')+'<div class="tech-row-actions">'+savedTechButton(j)+(application?'<a class="apply-link" href="'+esc(application)+'" target="_blank" rel="noopener">'+(j.sourceKey==="Remotive"?"Ver vaga na Remotive":"Candidatar-se")+'</a>':'<span class="no-apply">Link de candidatura indisponível</span>')+sourceLink+'</div></article>'}).join(""):'<p class="empty">Nenhuma vaga encontrada com esses filtros. Tente outro cargo, tecnologia ou nível.</p>';techMore.hidden=!techHasMore}
+const EXT='<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.75h3.75V6.5M13 3 7.5 8.5M11.25 9.5v3a.75.75 0 0 1-.75.75h-7a.75.75 0 0 1-.75-.75v-7a.75.75 0 0 1 .75-.75h3"/></svg>',CHEV='<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
+function renderTech(){const rows=filteredTech();techCount.textContent=rows.length+" "+(rows.length===1?"vaga encontrada":"vagas encontradas");techResults.innerHTML=rows.length?rows.map(j=>{const application=safeApplyLink(j),source=safeSourceLink(j),description=techExcerpt(j),short=description.length>260?description.slice(0,260).replace(/\s+\S*$/,"")+"…":description,hasMore=description.length>260,sourceName=j.sourceKey||"Fonte";const sourceLink=source?'<a class="provider-link" href="'+esc(source)+'" target="_blank" rel="noopener">Ver na '+esc(sourceName)+'</a>':'<span class="provider-link">Fonte: '+esc(sourceName)+'</span>';const date=techDate(j);return'<article class="tech-row"><div class="tech-row-main"><div class="tech-title">'+esc(j.title)+'</div><div class="tech-company">'+esc(j.companyName||"Empresa não informada")+'</div><div class="tags">'+(j.categories||[]).filter(Boolean).slice(0,3).map(x=>'<span>'+esc(x)+'</span>').join("")+'</div></div><dl class="tech-row-data"><div class="tech-location"><dt>Local</dt><dd>'+esc(techLocationSummary(j))+(techLocation(j).length>72?'<details class="more"><summary>Ver localidades'+CHEV+'</summary><p>'+esc(techLocation(j))+'</p></details>':"")+'</dd></div><div><dt>Nível e contrato</dt><dd>'+esc(techType(j))+'</dd></div><div><dt>Salário</dt><dd>'+esc(techSalary(j))+'</dd></div>'+(date?'<div><dt>Publicada</dt><dd>'+esc(date)+'</dd></div>':"")+'</dl><p class="tech-excerpt"'+(description?'':' hidden')+'>'+esc(short)+'</p>'+(hasMore?'<details class="more tech-description"><summary>Ver descrição completa'+CHEV+'</summary><p>'+esc(description)+'</p></details>':'')+'<div class="tech-row-actions">'+savedTechButton(j)+(application?'<a class="apply-link" href="'+esc(application)+'" target="_blank" rel="noopener">'+(j.sourceKey==="Remotive"?"Ver vaga":"Candidatar-se")+EXT+'</a>':'<span class="no-apply">Link de candidatura indisponível</span>')+sourceLink+'</div></article>'}).join(""):'<p class="empty">Nenhuma vaga com esses filtros. Tente outro cargo, tecnologia ou nível.</p>';techMore.hidden=!techHasMore}
 async function fetchSource(source,page,query,seniority,contract){const p=new URLSearchParams({source,page:String(page)});if(source==="himalayas"&&query)p.set("q",query);if(source==="himalayas"&&seniority)p.set("seniority",seniority);if(source==="himalayas"&&contract)p.set("employment_type",contract);const response=await fetch("/api/jobs?"+p.toString());const data=await response.json();if(!response.ok)throw new Error(data.error||"Erro ao consultar "+source);return data}
-async function loadTech({append=false,page=1}={}){techResults.innerHTML='<p class="loading-line">Consultando vagas disponíveis…</p>';techCount.textContent="Buscando vagas…";techPage=page;const query=document.querySelector("#tech-query").value.trim(),seniority=document.querySelector("#tech-seniority").value,contract=document.querySelector("#tech-contract").value,source=document.querySelector("#tech-source").value;try{const sources=source==="all"?["himalayas","remotive"]:[source],results=await Promise.allSettled(sources.map(s=>fetchSource(s,page,query,seniority,contract))),successful=results.filter(x=>x.status==="fulfilled");if(!successful.length)throw new Error("Não foi possível consultar as fontes agora.");const merged=[];successful.forEach(x=>merged.push(...(x.value.jobs||[])));const unique=new Map(merged.map(j=>[j.guid,j]));const incoming=[...unique.values()];if(append){const all=new Map(techJobs.map(j=>[j.guid,j]));incoming.forEach(j=>all.set(j.guid,j));techJobs=[...all.values()]}else techJobs=incoming;techHasMore=source!=="remotive"&&successful.some(x=>x.value.hasMore);const fetchedAt=successful.map(x=>x.value.fetchedAt).filter(Boolean).sort().at(-1);techUpdated.textContent=fetchedAt?"Fontes consultadas em "+new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(fetchedAt)):"";if(successful.length<sources.length)techUpdated.textContent+=" · uma fonte indisponível";renderTech()}catch(error){techCount.textContent="Não foi possível atualizar agora";techResults.innerHTML='<p class="error-line">'+esc(error.message)+' <button type="button" id="retry-tech">Tentar novamente</button></p>';techHasMore=false;techMore.hidden=true}}
+async function loadTech({append=false,page=1}={}){techResults.innerHTML='<p class="loading-line">Consultando vagas disponíveis.</p>';techCount.textContent="Buscando vagas";techPage=page;const query=document.querySelector("#tech-query").value.trim(),seniority=document.querySelector("#tech-seniority").value,contract=document.querySelector("#tech-contract").value,source=document.querySelector("#tech-source").value;try{const sources=source==="all"?["himalayas","remotive"]:[source],results=await Promise.allSettled(sources.map(s=>fetchSource(s,page,query,seniority,contract))),successful=results.filter(x=>x.status==="fulfilled");if(!successful.length)throw new Error("Não foi possível consultar as fontes agora.");const merged=[];successful.forEach(x=>merged.push(...(x.value.jobs||[])));const unique=new Map(merged.map(j=>[j.guid,j]));const incoming=[...unique.values()];if(append){const all=new Map(techJobs.map(j=>[j.guid,j]));incoming.forEach(j=>all.set(j.guid,j));techJobs=[...all.values()]}else techJobs=incoming;techHasMore=source!=="remotive"&&successful.some(x=>x.value.hasMore);const fetchedAt=successful.map(x=>x.value.fetchedAt).filter(Boolean).sort().at(-1);techUpdated.textContent=fetchedAt?"Fontes consultadas em "+new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(fetchedAt)):"";if(successful.length<sources.length)techUpdated.textContent+=". Uma das fontes não respondeu";renderTech()}catch(error){techCount.textContent="As vagas não carregaram";techResults.innerHTML='<p class="error-line">'+esc(error.message)+' <button type="button" class="btn" id="retry-tech">Tentar de novo</button></p>';techHasMore=false;techMore.hidden=true}}
 document.querySelector("#tech-filter-form").addEventListener("submit",e=>{e.preventDefault();loadTech({page:1})});
 document.querySelector("#tech-favorites-only").addEventListener("change",renderTech);
 document.querySelector("#tech-source").addEventListener("change",()=>loadTech({page:1}));
@@ -69,4 +118,7 @@ techResults.addEventListener("click",e=>{const save=e.target.closest("[data-tech
 document.querySelector("#tech-more").addEventListener("click",()=>loadTech({append:true,page:techPage+1}));
 document.querySelector("#refresh-tech").addEventListener("click",()=>loadTech({page:1}));
 loadTech({page:1});setInterval(()=>loadTech({page:1}),60*60*1000);
-</script></body></html>
+
+</script>
+</body>
+</html>
