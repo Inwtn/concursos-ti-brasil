@@ -82,6 +82,7 @@ h1{font-size:clamp(34px,4.2vw,52px);line-height:1.05;letter-spacing:-.065em;marg
 @media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)}.filter-rail{padding-right:18px}.content{padding-left:24px}.records{min-width:950px}}
 @media(max-width:760px){.topbar-inner,.layout{width:calc(100% - 32px)}.topbar-inner{gap:20px}.nav{gap:14px}.sync-state{font-size:0}.sync-state:before{width:8px;height:8px}.layout{display:block;min-height:0}.filter-rail{padding:20px 0 18px;border-right:0;border-bottom:1px solid var(--line-strong);gap:12px}.filter-rail h2{margin:-6px 0 0;font-size:18px}.filter-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field:first-child{grid-column:1/-1}.rail-note{margin:0;padding-top:10px}.content{padding:23px 0 30px}.page-head{align-items:flex-start;flex-direction:column;gap:16px}.head-actions{justify-content:flex-start}.page-head h1{font-size:38px}.metrics{margin-bottom:15px}.metric{padding:13px 8px 14px 0;gap:6px;flex-direction:column}.metric+.metric{padding-left:12px}.metric strong{font-size:25px}.metric span{font-size:12px}.deadline{grid-template-columns:1fr;gap:5px;padding:12px}.deadline a{white-space:normal}.footer{grid-template-columns:1fr}.records{min-width:940px}}
 @media(max-width:420px){.topbar-inner,.layout{width:calc(100% - 24px)}.brand{font-size:12px}.nav{gap:10px;font-size:12px}.page-head h1{font-size:34px}.filter-form{grid-template-columns:1fr}.field:first-child{grid-column:auto}.metric span{font-size:11px}}
+@media(max-width:600px){.topbar{height:auto;min-height:62px}.topbar-inner{flex-wrap:wrap;gap:6px 14px;padding-block:8px}.nav{gap:10px 14px;flex-wrap:wrap}.nav a[aria-current=page]{padding:4px 0}.sync-state{display:none}}
 </style>
 <style>
 :root{--paper:#f4f6fb;--white:#ffffff;--ink:#17263f;--muted:#5c6a80;--line:#d7deeb;--line-strong:#aebbd0;--green:#2859df;--green-deep:#1d43b5;--green-pale:#e8eeff;--sand:#fff0df;--sand-ink:#a34d2e;--nav:#162541}
@@ -247,7 +248,7 @@ h1{color:#17263f}
 .match-label{display:inline-block;margin-top:6px;padding:2px 5px;border:1px solid #bdcec4;color:#315a47;font:600 10px/1.4 "IBM Plex Mono",monospace}
 </style></head>
 <body>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html" aria-label="Radar de concursos, início"><span class="logo" aria-hidden="true">R</span><span>RADAR / CONCURSOS</span></a><nav class="nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Concurso</a><a href="vagas.html">Vagas de tecnologia</a><a href="#acompanhamento">Acompanhamento</a></nav><div class="sync-state">CONCURSOS · INSCRIÇÕES E EDITAIS</div></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html" aria-label="Radar de concursos, início"><span class="logo" aria-hidden="true">R</span><span>RADAR / CONCURSOS</span></a><nav class="nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Concurso</a><a href="vagas.html">Vagas de tecnologia</a><a href="veterinaria.html">Veterinária</a><a href="#acompanhamento">Acompanhamento</a></nav><div class="sync-state">CONCURSOS · INSCRIÇÕES E EDITAIS</div></div></header>
 <div class="layout">
 <aside class="filter-rail" aria-label="Filtros dos editais"><p class="rail-kicker">Pesquisa</p><h2>Filtrar oportunidades</h2><form class="filter-form" onsubmit="return false">
 <label class="field">Palavra-chave<input id="q" type="search" placeholder="Órgão, cargo ou cidade" aria-label="Buscar órgão, cargo ou cidade"></label>
@@ -317,7 +318,7 @@ async function loadNationalContests(){
   for(const job of jobs){const id=key(job);merged.set(id,{...(merged.get(id)||{}),...job})}
   jobs=[...merged.values()];
   const updated=data.updatedAt?new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Sao_Paulo"}).format(new Date(data.updatedAt)):"data não informada";
-  note.textContent="Base nacional atualizada em "+updated+" · "+(data.records||[]).length+" cargos identificados em editais com inscrição aberta ou prevista. Fonte: Vagalix (CC BY 4.0). Confirme requisitos e prazos no edital oficial.";
+  note.textContent="Base nacional atualizada em "+updated+" · "+(data.records||[]).length+" cargos identificados em editais com inscrições abertas. Atualização semanal. Fonte: Vagalix (CC BY 4.0). Confirme requisitos e prazos no edital oficial.";
   render();
  }catch(error){
   note.textContent="A base nacional não carregou agora. Os concursos já cadastrados continuam disponíveis; tente atualizar a página.";

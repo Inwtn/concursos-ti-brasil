@@ -4,7 +4,7 @@ import path from "node:path";
 const FEED_URL = "https://www.vagalix.com.br/dados/concursos-abertos.json";
 const USER_AGENT = "Mozilla/5.0 (compatible; RadarConcursos/1.0; +https://concursos-ti-brasil.vercel.app)";
 const OUTPUT = process.argv[2] || "data/national-contests.json";
-const CONCURRENCY = 12;
+const CONCURRENCY = 6;
 const TIMEOUT_MS = 18000;
 
 function normalize(value) {
@@ -64,14 +64,19 @@ function classify(job) {
   const pharmacyTitle = /\b(farmaceutico|farmaceutica|farmacia)\b/.test(title);
   const pharmacyAccepted = /\bfarmacia\b|\bfarmaceutic[oa]\b/.test(requirement);
   const journalismTitle = /\b(jornalista|jornalismo)\b/.test(title);
-  const technologyTitle = /\b(ti|tic)\b|tecnologia da informacao|informatica|sistemas de informacao|analista de sistemas|desenvolvedor|programador|programacao|engenheiro de software|engenharia de software|infraestrutura de redes|suporte de ti|ciencia da computacao|computacao/.test(title);
+  const technologyTitle = /\b(ti|tic)\b|tecnologia da informacao|informatica|sistemas de informacao|analista de sistemas|desenvolvedor|desenvolvimento de sistemas|programador|programacao|engenheiro de software|engenharia de software|infraestrutura de redes|suporte de ti|ciencia da computacao|computacao|ciencia de dados|analista de dados|engenharia de dados|seguranca da informacao|pericia digital|forense digital/.test(title);
   const journalismAccepted = /\bjornalismo\b|\bjornalista\b/.test(requirement);
   const adsAccepted = /analise.{0,40}desenvolvimento.{0,40}de sistemas|\bads\b/.test(requirement);
   const anyDegree = /qualquer (curso )?(area|curso|graduacao|formacao)|curso superior.{0,50}qualquer|graduacao.{0,50}qualquer|nivel superior.{0,50}qualquer|superior completo.{0,50}qualquer/.test(requirement);
   const relatedIT = /(tecnologia da informacao|informatica|computacao|sistemas de informacao|analise e desenvolvimento de sistemas).{0,70}(areas? correlatas?|areas? afins?|areas? relacionadas?)/.test(requirement);
   if (pharmacyTitle || pharmacyAccepted) return { category: "farmacia", matchType: "farmacia", matchLabel: "Cargo de Farmácia", acceptedEducationTags: ["Farmácia"] };
   if (journalismTitle) return { category: "jornalismo", matchType: "jornalismo", matchLabel: "Cargo de Jornalismo", acceptedEducationTags: ["Jornalismo"] };
-  if (technologyTitle) return { category: "tecnologia", matchType: "tecnologia", matchLabel: "Cargo de Tecnologia", acceptedEducationTags: ["Tecnologia"] };
+  if (technologyTitle) return {
+    category: "tecnologia",
+    matchType: "tecnologia",
+    matchLabel: adsAccepted ? "ADS citado no requisito" : anyDegree ? "Qualquer curso superior" : "Confira a formação no edital",
+    acceptedEducationTags: ["Tecnologia", ...(adsAccepted ? ["ADS"] : [])]
+  };
   if (journalismAccepted || adsAccepted || anyDegree || relatedIT) {
     const tags = [];
     if (journalismAccepted) tags.push("Jornalismo");
@@ -87,7 +92,8 @@ function classify(job) {
 async function fetchText(url, accept) {
   const response = await fetch(url, {
     headers: { "user-agent": USER_AGENT, accept: accept || "text/markdown" },
-    signal: AbortSignal.timeout(TIMEOUT_MS)
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+    redirect: "error"
   });
   if (!response.ok) throw new Error("HTTP " + response.status + " para " + url);
   return response.text();
@@ -105,22 +111,51 @@ async function mapLimit(items, limit, mapper) {
   }));
   return output;
 }
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const existing = fs.existsSync(OUTPUT) ? JSON.parse(fs.readFileSync(OUTPUT, "utf8")) : null;
 const feed = JSON.parse(await fetchText(FEED_URL, "application/json"));
-const referenceDate = feed.data_referencia || new Date().toISOString().slice(0, 10);
-const open = (feed.concursos || []).filter(item => item.inscricao_fim && item.inscricao_fim >= referenceDate);
+const referenceDate = feed.data_referencia;
+if (!isoDate.test(referenceDate) || !Array.isArray(feed.concursos) || !feed.concursos.length) {
+  throw new Error("A fonte não entregou uma lista de concursos válida. Base anterior preservada.");
+}
+if (existing?.referenceDate && referenceDate < existing.referenceDate) {
+  throw new Error("A fonte entregou uma data anterior à base em produção. Base anterior preservada.");
+}
+const open = feed.concursos.filter(item => isoDate.test(item.inscricao_fim) && item.inscricao_fim >= referenceDate);
+if (!open.length) throw new Error("Nenhum prazo vigente reconhecido na fonte. Base anterior preservada.");
 const details = await mapLimit(open, CONCURRENCY, async item => {
-  const markdownUrl = String(item.url || "").replace(/\/+$/, "") + "/index.md";
-  const markdown = await fetchText(markdownUrl);
+  const markdownUrl = new URL(item.url);
+  if (markdownUrl.origin !== new URL(FEED_URL).origin || !/^\/concurso\/[a-z0-9-]+\/?$/.test(markdownUrl.pathname)) {
+    throw new Error("Endereço de ficha fora do catálogo do Vagalix");
+  }
+  markdownUrl.pathname = markdownUrl.pathname.replace(/\/$/, "") + "/index.md";
+  markdownUrl.search = "";
+  markdownUrl.hash = "";
+  const markdown = await fetchText(markdownUrl.href);
   return { item, roles: parseTables(markdown) };
 });
 const records = [];
+const missingOrganizations = new Set();
 let errors = 0;
+for (const [index, detail] of details.entries()) {
+  if (detail?._error || !detail?.roles.length) {
+    missingOrganizations.add(normalize(open[index].orgao));
+    if (detail?._error) {
+      errors++;
+      console.warn(detail._error);
+    }
+  }
+}
+if (errors > Math.floor(open.length / 4) || !details.some(detail => detail?.roles?.length)) {
+  throw new Error("Falha na leitura dos cargos da fonte. Base anterior preservada.");
+}
 for (const detail of details) {
-  if (!detail || detail._error) { errors++; continue; }
+  if (!detail || detail._error) continue;
   for (const role of detail.roles) {
     const match = classify(role);
     if (!match) continue;
-    const source = detail.item.edital_url || detail.item.url;
+    const official = String(detail.item.edital_url || "");
+    const source = /^https?:\/\/[^\s]+$/i.test(official) ? official : detail.item.url;
     const salary = role.salary || (detail.item.salario_min != null && detail.item.salario_max != null
       ? (detail.item.salario_min === detail.item.salario_max ? "Faixa do edital: R$ " + detail.item.salario_min : "Faixa do edital: R$ " + detail.item.salario_min + " a R$ " + detail.item.salario_max)
       : "Consulte o edital");
@@ -132,7 +167,7 @@ for (const detail of details) {
       category: match.category,
       region: String(detail.item.uf || "BR").toLowerCase(),
       ufs: detail.item.uf ? [detail.item.uf] : [],
-      fit: "after",
+      fit: /ensino medio|nivel medio|curso tecnico/.test(normalize(role.requirement)) && !/superior|graduacao/.test(normalize(role.requirement)) ? "before" : "after",
       status: "aberto",
       label: "Inscrições abertas",
       title: role.title,
@@ -152,7 +187,7 @@ for (const detail of details) {
       completedLabel: "Consultar edital",
       completedDetail: "Confira no edital quando comprovar a formação exigida.",
       source,
-      sourceLabel: "Edital / página oficial",
+      sourceLabel: source === official ? "Edital / página oficial" : "Ficha da fonte · consulte o edital",
       acceptedEducationTags: match.acceptedEducationTags,
       matchType: match.matchType,
       matchLabel: match.matchLabel,
@@ -162,8 +197,20 @@ for (const detail of details) {
     });
   }
 }
-const compactFields = ["category", "region", "pharmacyEligible", "startDate", "deadlineDate", "title", "org", "city", "date", "salary", "bank", "vacancies", "sphere", "education", "areas", "duties", "source", "matchLabel"];
-const compactRecords = records.map(job => Object.fromEntries(compactFields.filter(key => job[key] != null && job[key] !== "").map(key => [key, job[key]])));
+if (!records.length) throw new Error("Nenhum cargo compatível reconhecido. Base anterior preservada.");
+const compactFields = ["category", "region", "fit", "pharmacyEligible", "startDate", "deadlineDate", "title", "org", "city", "date", "salary", "bank", "vacancies", "sphere", "education", "areas", "duties", "source", "sourceLabel", "matchLabel"];
+const keyFor = job => [job.region, job.org, job.title].map(normalize).join("|");
+const combined = new Map();
+for (const job of existing?.records || []) {
+  if (job.deadlineDate >= referenceDate && missingOrganizations.has(normalize(job.org))) {
+    combined.set(keyFor(job), job);
+  }
+}
+for (const job of records) {
+  const compact = Object.fromEntries(compactFields.filter(key => job[key] != null && job[key] !== "").map(key => [key, job[key]]));
+  combined.set(keyFor(compact), compact);
+}
+const compactRecords = [...combined.values()].sort((a, b) => keyFor(a).localeCompare(keyFor(b), "pt-BR"));
 const output = {
   source: "Vagalix",
   sourceUrl: "https://www.vagalix.com.br/dados/",
@@ -176,6 +223,8 @@ const output = {
   records: compactRecords
 };
 fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
-fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
+const pending = OUTPUT + ".tmp";
+fs.writeFileSync(pending, JSON.stringify(output) + "\n");
+fs.renameSync(pending, OUTPUT);
 console.log(JSON.stringify({ referenceDate, openContestsReviewed: open.length, detailPagesFailed: errors, records: records.length, byCategory: records.reduce((acc, item) => (acc[item.category] = (acc[item.category] || 0) + 1, acc), {}) }));
 
