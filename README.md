@@ -1,40 +1,25 @@
-# Concursos de tecnologia
+# Radar de concursos e vagas
 
-Painel para acompanhar concursos e seleções públicas de tecnologia em todo o Brasil.
+Painel de concursos públicos e oportunidades profissionais no Brasil.
 
-## Recursos
+- `index.html`: concursos de tecnologia, jornalismo, farmácia e outras formações, com filtros por estado, situação e requisitos.
+- `vagas.html`: busca de vagas de tecnologia via `api/jobs.js`, com Himalayas e Remotive.
+- `veterinaria.html`: oportunidades de medicina veterinária, com filtros por palavra-chave, área, tipo e estado. Os registros em `data/vet-jobs.json` são conferidos nas páginas de cada instituição ou empregador. O painel destaca diagnóstico por imagem e esconde oportunidades após o prazo. Os registros sem prazo informado ficam visíveis até a data de nova conferência definida em `listedUntil`.
 
-- Busca por órgão, cargo, cidade e formação
-- Filtros por estado, situação do edital, formação em ADS e exigência de formação concluída
-- Página independente de concursos para jornalistas, com filtros compartilháveis
-- Busca de vagas remotas em tecnologia por cargo ou tecnologia, com duas fontes
-- Links para editais e fontes oficiais
-- Layout responsivo para celular e computador
+## Atualização dos concursos
 
-## Como abrir
+O workflow **Sync nationwide contests** roda na branch `main` às segundas-feiras, 7h30 em Brasília. Ele também aceita execução manual no GitHub Actions e roda quando o importador muda. A rotina atualiza `data/national-contests.json` a partir do catálogo de concursos com inscrições abertas do [Vagalix](https://www.vagalix.com.br/dados/), sob CC BY 4.0. A base nacional complementa os registros conferidos separadamente. Editais com inscrições futuras e autorizações sem edital dependem do acompanhamento específico.
 
-Abra `index.html` no navegador. A API de vagas usa as funções serverless de `api/jobs.js` na Vercel; sem a Vercel, as páginas de concursos continuam estáticas, mas a busca ao vivo de vagas exige esse endpoint.
+Quando a fonte não entrega dados válidos, a rotina guarda a última base publicada. As vagas de veterinária são mantidas por curadoria e o agendamento acima atualiza a base de concursos.
 
-## Dados
+A pesquisa semanal no ChatGPT Space é independente. Veja o [Radar de editais e oportunidades](https://chatgpt.com/space/page_815ed53c888081919f57c724a8caf2ee).
 
-Os registros incluídos são uma fotografia inicial dos editais acompanhados e devem ser conferidos nas fontes oficiais antes da inscrição. O painel de acompanhamento e a busca semanal existentes no ChatGPT Space ficam no [Radar de editais e oportunidades](https://chatgpt.com/space/page_815ed53c888081919f57c724a8caf2ee). Essa atualização automática ainda não sincroniza os registros deste repositório.
+## Rodar localmente
 
-## Formação concluída
+Use `python3 -m http.server 8000` na raiz do repositório para carregar os dados locais em `http://localhost:8000`. Use `vercel dev` quando precisar também da API de vagas de tecnologia.
 
-A coluna indica quando o edital exige graduação ou formação técnica concluída, quando isso varia por cargo e quando o requisito ainda não foi confirmado. Leia o edital para verificar cursos aceitos e a data em que o diploma deve ser apresentado.
-
-## Executar com a API local
-
-Para testar a busca de vagas junto com a função serverless, use a Vercel CLI na raiz do repositório:
+Para atualizar a base nacional de concursos localmente:
 
 ```bash
-vercel dev
+node scripts/sync-national-contests.mjs data/national-contests.json
 ```
-
-Acesse o endereço local mostrado pela CLI. Sem a CLI, `index.html`, `vagas.html` e `jornalismo.html` podem ser abertas diretamente no navegador; a busca ao vivo de vagas depende de `/api/jobs`.
-
-## Estrutura principal
-
-- `index.html`: abas para concursos de tecnologia, jornalismo e cargos que aceitam Jornalismo e/ou ADS
-- `vagas.html`: vagas de tecnologia e desenvolvimento
-- `api/jobs.js`: agrega Himalayas e Remotive para a busca de vagas

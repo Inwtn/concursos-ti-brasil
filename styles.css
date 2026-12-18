@@ -97,6 +97,7 @@ h2{text-wrap:balance}
 }
 @media (max-width:420px){
   .topbar-inner{width:calc(100% - 24px)}
-  .nav a{padding:7px 9px;font-size:13.5px}
+  .nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+  .nav a{padding:7px 8px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
