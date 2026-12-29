@@ -7,6 +7,8 @@ const situation = document.querySelector("#situation");
 const statusLine = document.querySelector("#results-status");
 const results = document.querySelector("#results");
 const template = document.querySelector("#opportunity");
+const resultCount = document.querySelector("#result-count");
+const chipClass = { open: "aberto", upcoming: "previsto", check: "encerrado" };
 
 const kindLabels = {
   vaga: "Vaga profissional",
@@ -46,11 +48,12 @@ function renderRow(job, status) {
   const set = (selector, value) => { row.querySelector(selector).textContent = value; };
   set(".status", statusLabels[status]);
   row.querySelector(".status").dataset.status = status;
+  row.querySelector(".status").classList.add(chipClass[status]);
   set(".title", job.title);
   set(".organization", job.organization);
-  set(".kind", [kindLabels[job.kind], job.contract].filter(Boolean).join(" · "));
+  set(".kind", [kindLabels[job.kind], job.contract].filter(Boolean).join(", "));
   row.querySelector(".specialty").hidden = !job.imaging;
-  set(".location", job.city + " / " + job.state);
+  set(".location", job.city + ", " + job.state);
   const zoneNote = job.timeZone && job.timeZone !== "America/Sao_Paulo" ? " (hora local)" : "";
   set(".date-open", job.startDate ? (status === "upcoming" ? "Abre " : "Desde ") + formatDate(job.startDate) + (job.startTime ? " às " + job.startTime + zoneNote : "") : "");
   set(".date-close", job.deadline ? "Até " + formatDate(job.deadline) + (job.deadlineTime ? " às " + job.deadlineTime + zoneNote : "") : "Prazo não divulgado");
@@ -58,9 +61,9 @@ function renderRow(job, status) {
   set(".requirements", job.requirements);
   set(".details p", job.description || "");
   row.querySelector(".details").hidden = !job.description;
-  const link = row.querySelector("a");
+  const link = row.querySelector("a.source");
   link.href = job.source;
-  link.textContent = job.sourceLabel || (job.kind === "concurso" || job.kind === "programa" ? "Ver edital / seleção" : "Ver anúncio");
+  link.querySelector(".source-label").textContent = job.sourceLabel || (job.kind === "concurso" || job.kind === "programa" ? "Ver edital / seleção" : "Ver anúncio");
   set(".verification", "Conferida em " + formatDate(job.verified));
   return row;
 }
@@ -80,7 +83,13 @@ function render() {
     (a.status === "upcoming" ? a.job.startDate : a.job.deadline || "9999")
       .localeCompare(b.status === "upcoming" ? b.job.startDate : b.job.deadline || "9999"));
 
-  statusLine.textContent = rows.length ? rows.length + (rows.length === 1 ? " oportunidade" : " oportunidades") : "Nenhuma oportunidade corresponde aos filtros.";
+  const open = rows.filter(({ status }) => status === "open").length;
+  const states = new Set(rows.map(({ job }) => job.state)).size;
+  const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+  statusLine.textContent = rows.length
+    ? plural(rows.length, "oportunidade", "oportunidades") + ", " + plural(open, "com inscrições abertas", "com inscrições abertas") + ", em " + plural(states, "UF", "UFs") + "."
+    : "Nenhuma oportunidade corresponde aos filtros. Tente outro estado ou limpe os filtros.";
+  resultCount.textContent = plural(rows.length, "oportunidade", "oportunidades");
   results.replaceChildren(...rows.map(({ job, status }) => renderRow(job, status)));
 }
 
@@ -100,6 +109,8 @@ async function loadOpportunities() {
     }
     form.addEventListener("submit", event => event.preventDefault());
     form.addEventListener("input", render);
+    document.querySelector("#clear-filters").addEventListener("click", () => { form.reset(); render(); });
+    if (matchMedia("(max-width:760px)").matches) document.querySelector("#filters-box").open = false;
     render();
   } catch {
     statusLine.textContent = "As vagas não carregaram. Recarregue a página para tentar novamente.";

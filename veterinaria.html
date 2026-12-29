@@ -1,111 +1,147 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Encontre vagas, plantões e programas de aprimoramento em Medicina Veterinária, com destaque para diagnóstico por imagem.">
-  <title>Vagas de veterinária | Radar</title>
-  <style>
-    :root{color-scheme:light;--bg:#f4f7f5;--text:#1c2b33;--muted:#465c62;--line:#ccd9d3;--accent:#126452;--dark:#17313b;--surface:#fff}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}
-    a{color:var(--accent)}
-    a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #197b65;outline-offset:3px}
-    .topbar{background:var(--dark);color:#fff}
-    .topbar-inner,main{width:min(84rem,calc(100% - 2rem));margin:auto}
-    .topbar-inner{min-height:4rem;display:flex;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap;padding:.65rem 0}
-    .topbar a{color:#fff;text-decoration:none}
-    .brand{display:flex;align-items:center;gap:.55rem;font-size:.875rem;font-weight:800}
-    .logo{display:grid;place-items:center;width:1.65rem;height:1.65rem;background:#54c6a2;color:#17313b;border-radius:.35rem}
-    nav{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;font-size:.875rem}
-    nav a[aria-current=page]{text-decoration:underline;text-decoration-color:#54c6a2;text-decoration-thickness:2px;text-underline-offset:.4rem}
-    main{padding:2.75rem 0}
-    .eyebrow{margin:0;color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
-    h1{margin:.35rem 0 .65rem;font-size:clamp(2rem,6vw,3.65rem);line-height:1.1;letter-spacing:-.045em}
-    .lede{max-width:55ch;margin:0 0 1.75rem;color:var(--muted)}
-    .filters{display:grid;grid-template-columns:minmax(13rem,2fr) repeat(4,minmax(8rem,1fr));gap:.8rem;padding:1rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface)}
-    label{display:grid;gap:.3rem;font-weight:650;font-size:.85rem}
-    input,select{width:100%;min-width:0;min-height:2.65rem;background:var(--surface);color:var(--text);border:1px solid #93a9a0;border-radius:.45rem;padding:.5rem;font:inherit;font-weight:400}
-    #results-status{margin:1rem 0;color:var(--muted)}
-    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:.65rem;background:var(--surface)}
-    table{width:100%;border-collapse:collapse;font-size:.87rem;text-align:left}
-    th,td{padding:.85rem .9rem;vertical-align:top;border-bottom:1px solid #e3ebe7}
-    thead th{background:#eaf1ed;font-size:.76rem;letter-spacing:.035em;text-transform:uppercase;color:var(--muted)}
-    tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
-    tbody tr:hover{background:#f8fbf9}
-    .title{display:block;font-size:.96rem;line-height:1.3}
-    .meta,.verification{display:block;margin-top:.25rem;color:var(--muted);font-size:.77rem;font-weight:400}
-    .status,.specialty{display:inline-block;border-radius:.3rem;padding:.25rem .45rem;font-size:.73rem;font-weight:750}
-    .status[data-status="open"],.specialty{background:#d9eee5;color:#15503c}
-    .status[data-status="upcoming"]{background:#fff0d9;color:#724208}
-    .status[data-status="check"]{background:#e8edef;color:#394f5a}
-    .specialty{margin-top:.35rem}
-    .specialty[hidden]{display:none}
-    .date-open,.date-close{display:block;white-space:nowrap}
-    .date-close:not(:empty){margin-top:.2rem}
-    .details{margin-top:.3rem;color:var(--muted)}
-    .details summary{cursor:pointer;color:var(--accent);font-size:.8rem}
-    .details p{margin:.35rem 0 0}
-    .source{display:inline-block;font-weight:700}
-    .empty{text-align:center;padding:1.5rem}
-    @media(max-width:48rem){
-      .table-wrap{overflow:visible;border:0;background:transparent}
-      table,tbody,tr,td,tbody th{display:block}
-      thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-      tbody tr{margin-bottom:.7rem;padding:.25rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
-      td,tbody th{display:grid;grid-template-columns:minmax(5rem,25%) 1fr;gap:.5rem;padding:.5rem .2rem}
-      td::before,tbody th::before{content:attr(data-label);font-size:.72rem;font-weight:700;color:var(--muted)}
-      tbody tr td:last-child{border-bottom:0}
-      td.empty{display:block}
-    }
-    .note{margin-top:1.7rem;color:var(--muted);font-size:.83rem}
-    @media(max-width:50rem){.filters{grid-template-columns:1fr 1fr}}
-    @media(max-width:27rem){.filters{grid-template-columns:1fr}.topbar-inner{gap:.6rem}}
-  </style>
-  <script defer src="./veterinaria.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vagas de veterinária | Radar de concursos</title>
+<meta name="description" content="Encontre vagas, plantões e programas de aprimoramento em Medicina Veterinária, com destaque para diagnóstico por imagem.">
+<meta name="theme-color" content="#0f262e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:calc(100vh - 60px)}
+
+/* Filtros */
+.filters{background:var(--paper);border-right:1px solid var(--line)}
+.filters>summary{display:none}
+.filters-body{position:sticky;top:0;padding:28px 24px 32px}
+.filters-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.filters-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.filter-form{display:grid;gap:14px}
+.rail-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55}
+
+/* Conteúdo */
+.content{min-width:0;max-width:1360px;padding:32px 40px 56px}
+.summary{margin:18px 0 24px;color:var(--ink-2);font-size:15px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.section-heading h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.015em}
+.result-count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* Tabela */
+.table-wrap{overflow:auto}
+.records{width:100%;min-width:980px;border-collapse:collapse;text-align:left}
+.records thead th{position:sticky;top:0;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line-2);color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+.records td,.records tbody th{padding:16px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2);font-size:14px;font-weight:400;line-height:1.5}
+.records tbody tr:first-child td,.records tbody tr:first-child th{border-top:0}
+.records thead th:first-child,.records td:first-child{padding-left:0}
+.records tbody tr:hover .title{color:var(--teal-800)}
+.col-main{width:24%;min-width:220px}
+.title{display:block;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.005em}
+.meta{display:block;margin-top:2px;color:var(--muted);font-size:13.5px}
+.chip[data-status="check"]{background:var(--slate-100);color:var(--slate-600)}
+.specialty{margin-top:8px}
+.location{color:var(--ink);font-weight:500}
+.date-open,.date-close{display:block;font-size:13.5px;font-variant-numeric:tabular-nums}
+@media (min-width:761px){.records td[data-label="Inscrições"]{min-width:160px}}
+.date-open:not(:empty){color:var(--ink);font-weight:500}
+.pay{color:var(--ink);font-weight:600}
+.requirements{display:block;max-width:34ch}
+.details{margin-top:8px}
+.details p{max-width:44ch}
+.source{display:inline-flex;align-items:flex-start;gap:6px;max-width:140px;color:var(--teal-700);font-size:14px;font-weight:600;text-decoration:none}
+.source:hover{text-decoration:underline}
+.source .icon{width:14px;height:14px;margin-top:3px}
+.verification{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.records td.empty{padding-left:0}
+
+.monitoring-note{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 32px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.monitoring-note h2{margin:0;font-size:17px;font-weight:700}
+.monitoring-note p{margin:0;max-width:68ch;color:var(--ink-2);font-size:14.5px}
+
+@media (max-width:1100px){.layout{grid-template-columns:248px minmax(0,1fr)}.content{padding:28px 24px 48px}.filters-body{padding:24px 18px}}
+@media (max-width:760px){
+  .layout{display:block;min-height:0}
+  .content{padding:24px 16px 40px}
+  .filters{border-right:0;border-bottom:1px solid var(--line)}
+  .filters>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}
+  .filters>summary::-webkit-details-marker{display:none}
+  .filters>summary .icon{transition:transform .2s var(--ease-out)}
+  .filters[open]>summary .icon{transform:rotate(180deg)}
+  .filters-body{position:static;padding:4px 16px 20px}
+  .filters-head h2{display:none}
+  .filters-head{justify-content:flex-end;margin-bottom:8px}
+  .filter-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .filter-form .field:first-child{grid-column:1/-1}
+  .page-head h1{font-size:30px}
+  .table-wrap{overflow:visible;border-top:1px solid var(--line-2)}
+  .records{min-width:0}
+  .records thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .records tbody,.records tr,.records td,.records tbody th{display:block;width:100%}
+  .records tr{padding:18px 0 14px;border-bottom:1px solid var(--line-2)}
+  .records td,.records tbody th{padding:7px 0;border-top:0}
+  .records td:not(:first-child)::before,.records tbody th::before{content:attr(data-label);display:block;margin-bottom:3px;color:var(--muted);font-size:13px;font-weight:600}
+  .records td.empty::before{content:none}
+  .requirements,.details p{max-width:none}
+  .source{max-width:none}
+  .monitoring-note{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .content{padding-left:12px;padding-right:12px}
+  .filter-form{grid-template-columns:1fr}
+}
+</style>
+<script defer src="./veterinaria.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">R</span>RADAR / OPORTUNIDADES</a>
-      <nav aria-label="Navegação principal">
-        <a href="index.html">Concursos</a>
-        <a href="vagas.html">Vagas de tecnologia</a>
-        <a href="veterinaria.html" aria-current="page">Veterinária</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <p class="eyebrow">Medicina veterinária · Brasil</p>
-    <h1>Vagas de veterinária</h1>
-    <p class="lede">Encontre oportunidades em diagnóstico por imagem, plantões, clínica, estágios e programas de formação.</p>
-    <form class="filters" aria-label="Filtrar vagas de veterinária" id="filters">
-      <label>Palavra-chave<input type="search" id="search" placeholder="Cargo, instituição ou cidade"></label>
-      <label>Área<select id="area"><option value="">Todas as áreas</option><option value="imagem">Diagnóstico por imagem</option></select></label>
-      <label>Tipo<select id="kind"><option value="">Todos os tipos</option><option value="vaga">Vaga profissional</option><option value="plantao">Plantão</option><option value="programa">Trainee / aprimoramento</option><option value="estagio">Estágio / vivência</option><option value="concurso">Concurso público</option></select></label>
-      <label>Estado<select id="state"><option value="">Todos os estados</option></select></label>
-      <label>Situação<select id="situation"><option value="">Todas as situações</option><option value="open">Inscrições abertas</option><option value="upcoming">Abrem em breve</option><option value="check">Prazo não informado</option></select></label>
-    </form>
-    <p id="results-status" role="status">Carregando oportunidades…</p>
-    <div class="table-wrap">
-      <table aria-label="Oportunidades de veterinária">
-        <thead><tr><th scope="col">Situação</th><th scope="col">Cargo e instituição</th><th scope="col">Localidade</th><th scope="col">Inscrições</th><th scope="col">Remuneração</th><th scope="col">Requisitos</th><th scope="col">Fonte</th></tr></thead>
-        <tbody id="results"></tbody>
-      </table>
-    </div>
-    <noscript>Ative o JavaScript para exibir e filtrar as vagas.</noscript>
-    <p class="note">A disponibilidade e os requisitos podem mudar. A página da instituição ou do empregador tem as condições de candidatura.</p>
-  </main>
-  <template id="opportunity">
-    <tr>
-      <td data-label="Situação"><span class="status"></span></td>
-      <th scope="row" data-label="Cargo e instituição"><div><strong class="title"></strong><span class="meta organization"></span><span class="meta kind"></span><span class="specialty" hidden>Diagnóstico por imagem</span></div></th>
-      <td data-label="Localidade"><span class="location"></span></td>
-      <td data-label="Inscrições"><div><span class="date-open"></span><span class="date-close"></span></div></td>
-      <td data-label="Remuneração"><span class="pay"></span></td>
-      <td data-label="Requisitos"><div><span class="requirements"></span><details class="details"><summary>Ver detalhes</summary><p></p></details></div></td>
-      <td data-label="Fonte"><div><a class="source" target="_blank" rel="noopener noreferrer">Ver fonte</a><span class="verification"></span></div></td>
-    </tr>
-  </template>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html" aria-label="Radar de concursos, início"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#16816a"/><path d="M8.5 20.5a12 12 0 0 1 12-12" stroke="#e2f2ec" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8.5 20.5a6.5 6.5 0 0 1 6.5-6.5" stroke="#e2f2ec" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65"/><circle cx="8.5" cy="20.5" r="2.2" fill="#fff"/></svg><span class="brand-name">Radar de concursos</span></a>
+<nav class="nav" aria-label="Navegação principal"><a href="index.html">Concursos</a><a href="vagas.html">Vagas</a><a href="veterinaria.html" aria-current="page">Veterinária</a><a href="index.html#acompanhamento">Como funciona</a></nav>
+<span class="topbar-note">Medicina veterinária no Brasil</span>
+</div></header>
+<div class="layout">
+<details class="filters" id="filters-box" open>
+<summary>Filtros <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+<div class="filters-body">
+<div class="filters-head"><h2>Filtros</h2><button type="button" class="btn btn-quiet" id="clear-filters">Limpar</button></div>
+<form class="filter-form" id="filters" aria-label="Filtrar vagas de veterinária">
+<label class="field">Palavra-chave<input type="search" id="search" placeholder="Cargo, instituição ou cidade" autocomplete="off"></label>
+<label class="field">Área<select id="area"><option value="">Todas as áreas</option><option value="imagem">Diagnóstico por imagem</option></select></label>
+<label class="field">Tipo<select id="kind"><option value="">Todos os tipos</option><option value="vaga">Vaga profissional</option><option value="plantao">Plantão</option><option value="programa">Trainee / aprimoramento</option><option value="estagio">Estágio / vivência</option><option value="concurso">Concurso público</option></select></label>
+<label class="field">Estado<select id="state"><option value="">Todos os estados</option></select></label>
+<label class="field">Situação<select id="situation"><option value="">Todas as situações</option><option value="open">Inscrições abertas</option><option value="upcoming">Abrem em breve</option><option value="check">Prazo não informado</option></select></label>
+</form>
+<p class="rail-note">Vagas de diagnóstico por imagem aparecem primeiro. Confira requisitos e prazo na página da instituição.</p>
+</div>
+</details>
+<main class="content">
+<section class="page-head"><h1>Vagas de veterinária</h1><p class="lede">Oportunidades em diagnóstico por imagem, plantões, clínica, estágios e programas de formação.</p></section>
+<p class="summary" id="results-status" role="status">Carregando oportunidades…</p>
+<section class="results">
+<div class="section-heading"><h2>Oportunidades</h2><span class="result-count" id="result-count"></span></div>
+<div class="table-wrap">
+<table class="records" aria-label="Oportunidades de veterinária">
+<thead><tr><th scope="col">Situação</th><th scope="col" class="col-main">Cargo e instituição</th><th scope="col">Localidade</th><th scope="col">Inscrições</th><th scope="col">Remuneração</th><th scope="col">Requisitos</th><th scope="col">Fonte</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+</div>
+<noscript><p class="empty">Ative o JavaScript para exibir e filtrar as vagas.</p></noscript>
+</section>
+<section class="monitoring-note"><h2>Antes de se candidatar</h2><p>A disponibilidade e os requisitos podem mudar. A página da instituição ou do empregador tem as condições de candidatura.</p></section>
+<footer class="footer"><span>Os anúncios e editais pertencem às instituições e empregadores de origem.</span><span>O link para a fonte original fica na última coluna de cada oportunidade.</span></footer>
+</main>
+</div>
+<template id="opportunity">
+<tr>
+<td data-label="Situação"><span class="chip status"></span></td>
+<th scope="row" data-label="Cargo e instituição"><strong class="title"></strong><span class="meta organization"></span><span class="meta kind"></span><span class="chip aberto specialty" hidden>Diagnóstico por imagem</span></th>
+<td data-label="Localidade"><span class="location"></span></td>
+<td data-label="Inscrições"><span class="date-open"></span><span class="date-close"></span></td>
+<td data-label="Remuneração"><span class="pay"></span></td>
+<td data-label="Requisitos"><span class="requirements"></span><details class="more details"><summary>Ver detalhes<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><p></p></details></td>
+<td data-label="Fonte"><a class="source" target="_blank" rel="noopener noreferrer"><span class="source-label">Ver fonte</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.75h3.75V6.5M13 3 7.5 8.5M11.25 9.5v3a.75.75 0 0 1-.75.75h-7a.75.75 0 0 1-.75-.75v-7a.75.75 0 0 1 .75-.75h3"/></svg></a><span class="verification"></span></td>
+</tr>
+</template>
 </body>
 </html>
