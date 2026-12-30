@@ -3,7 +3,7 @@
 Painel de concursos públicos e oportunidades profissionais no Brasil.
 
 - `index.html`: concursos de tecnologia, jornalismo, farmácia e outras formações, com filtros por estado, situação e requisitos.
-- `vagas.html`: busca de vagas de tecnologia via `api/jobs.js`, com Himalayas e Remotive.
+- `vagas.html`: busca de vagas de tecnologia no Brasil e no exterior via `api/jobs.js`, com Himalayas, Remotive e Arbeitnow (Alemanha, França, Holanda, Reino Unido e Suíça). `vagas.html?pais=de` abre direto na Alemanha.
 - `veterinaria.html`: oportunidades de medicina veterinária, com filtros por palavra-chave, área, tipo e estado. Os registros em `data/vet-jobs.json` são conferidos nas páginas de cada instituição ou empregador. O painel destaca diagnóstico por imagem e esconde oportunidades após o prazo. Os registros sem prazo informado ficam visíveis até a data de nova conferência definida em `listedUntil`.
 
 ## Atualização dos concursos
